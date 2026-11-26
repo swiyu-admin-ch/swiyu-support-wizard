@@ -1,0 +1,25 @@
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3d4144;
+}
+
+@property --font {
+  syntax: "*";
+  inherits: true;
+  initial-value:
+    -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue",
+    "Lucida Grande", Arial, sans-serif;
+}
+
+@property --line-height {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.5;
+}

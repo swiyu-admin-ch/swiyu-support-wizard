@@ -1,0 +1,14 @@
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+
+  font-family: var(--font);
+  line-height: var(--line-height);
+
+  margin: 0;
+}
