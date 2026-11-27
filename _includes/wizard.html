@@ -4,21 +4,23 @@
   Renders the decision tree from _data/wizard.yml with the classes of the
   Minimal Mistakes theme. Every node with `options` becomes a question step,
   every node with `result` a result step. Only the first step is visible
-  initially; assets/js/wizard.js handles navigation and breadcrumb.
+  initially; assets/js/wizard.js handles navigation and the category subline.
 {%- endcomment -%}
 <div class="wizard" data-wizard data-lang="{{ lang }}" data-languages="{{ site.languages | join: ' ' }}">
-  <nav class="breadcrumbs wizard__breadcrumbs" aria-label="{{ t.breadcrumb_label[lang] }}" hidden data-wizard-breadcrumbs>
-    <ol></ol>
-  </nav>
-  <template data-wizard-start-label>{{ t.breadcrumb_start[lang] }}</template>
-
   {%- for node in site.data.wizard %}
-  {%- assign heading = node.question[lang] | default: node.label[lang] %}
+  {%- if node.result %}
+    {%- assign heading = t.result_title[lang] %}
+  {%- else %}
+    {%- assign heading = node.question[lang] | default: t.question_default[lang] %}
+  {%- endif %}
   {%- assign crumb = node.breadcrumb[lang] | default: node.label[lang] %}
   <section id="{{ node.id }}" class="step"{% if node.result %} data-result{% endif %} data-breadcrumb="{{ crumb | escape }}"{% unless forloop.first %} hidden{% endunless %}>
     {%- if node.options %}
     <fieldset>
       <legend><h2 tabindex="-1" data-step-heading>{{ heading }}</h2></legend>
+      {%- unless forloop.first %}
+      <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
+      {%- endunless %}
       {%- for option_id in node.options %}
       {%- assign option = site.data.wizard | where: "id", option_id | first %}
       <label class="wizard__option">
@@ -29,6 +31,7 @@
     </fieldset>
     {%- else %}
     <h2 tabindex="-1" data-step-heading>{{ heading }}</h2>
+    <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
     <div class="notice wizard__result">
       {%- for block in node.result.content %}
       {%- if block.text %}

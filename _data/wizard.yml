@@ -8,8 +8,11 @@
 #
 #   id          Id from the Confluence table; also used in the URL (#1.2.3).
 #   label       Text of the option that leads to this node.
-#   breadcrumb  Shorter text for the breadcrumb (optional, defaults to `label`).
-#   question    Heading of a question step (optional, defaults to `label`).
+#   breadcrumb  Shorter text for the subline "Kategorie: A > B" (optional,
+#               defaults to `label`).
+#   question    Heading of a question step (optional, defaults to the generic
+#               question "Worum geht es?" in _data/i18n.yml). Result steps
+#               always use the generic title "Informationen und Unterstützung".
 #   options     Ids of the nodes that can be selected in this step.
 #   result      Content of a result step:
 #     content       Blocks shown in the grey box, in this order:

@@ -5,7 +5,7 @@
  * back/forward buttons work and every step can be linked directly.
  *
  * The steps form a tree (see _data/wizard.yml): every step except the first
- * one has exactly one parent. "Back" and the breadcrumb follow that tree, so
+ * one has exactly one parent. "Back" and the category subline follow that tree, so
  * they also work when a step was opened through a direct link.
  */
 (() => {
@@ -18,8 +18,6 @@
   const nav = wizard.querySelector("[data-wizard-nav]");
   const btnBack = wizard.querySelector("[data-wizard-back]");
   const btnNext = wizard.querySelector("[data-wizard-next]");
-  const breadcrumbs = wizard.querySelector("[data-wizard-breadcrumbs]");
-  const startLabel = wizard.querySelector("[data-wizard-start-label]").content.textContent.trim();
   const parentOf = buildParentMap();
   const languageLinks = findLanguageLinks();
 
@@ -65,43 +63,31 @@
     render();
   }
 
-  function renderBreadcrumbs(step) {
-    const list = breadcrumbs.querySelector("ol");
-    list.replaceChildren();
+  /**
+   * Fills the subline "Kategorie: A > B > …" of a step with the short labels
+   * (`breadcrumb` in _data/wizard.yml) of all selected entries leading to it.
+   */
+  function renderCategory(step) {
+    const target = step.querySelector("[data-wizard-category] span");
+    if (!target) return;
 
-    const path = pathTo(step);
-    breadcrumbs.hidden = path.length < 2;
+    const labels = pathTo(step)
+      .slice(1)
+      .map((item) => item.dataset.breadcrumb);
 
-    path.forEach((item, index) => {
-      const li = document.createElement("li");
-      const label = index === 0 ? startLabel : item.dataset.breadcrumb;
-
+    target.replaceChildren();
+    labels.forEach((label, index) => {
       if (index > 0) {
+        // Read as a pause by screen readers instead of "greater than".
         const separator = document.createElement("span");
-        separator.className = "sep";
         separator.setAttribute("aria-hidden", "true");
-        separator.textContent = " / ";
-        li.append(separator);
+        separator.textContent = " > ";
+        const pause = document.createElement("span");
+        pause.className = "visually-hidden";
+        pause.textContent = ", ";
+        target.append(separator, pause);
       }
-
-      if (item === step) {
-        const current = document.createElement("span");
-        current.className = "current";
-        current.setAttribute("aria-current", "step");
-        current.textContent = label;
-        li.append(current);
-      } else {
-        const link = document.createElement("a");
-        link.href = hashFor(item);
-        link.textContent = label;
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          goTo(item);
-        });
-        li.append(link);
-      }
-
-      list.append(li);
+      target.append(label);
     });
   }
 
@@ -117,7 +103,7 @@
     btnNext.disabled = !step.querySelector("input:checked");
     btnBack.hidden = step === firstStep;
 
-    renderBreadcrumbs(step);
+    renderCategory(step);
 
     // Keep the current step when switching the language.
     for (const link of languageLinks) link.hash = step === firstStep ? "" : step.id;
@@ -147,7 +133,7 @@
       // browser's back/forward buttons consistent.
       history.back();
     } else {
-      // Opened through a direct link or the breadcrumb: go up in the tree.
+      // Opened through a direct link: go up in the tree.
       goTo(parent);
     }
   });
