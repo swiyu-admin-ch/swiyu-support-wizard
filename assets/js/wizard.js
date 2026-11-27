@@ -13,9 +13,33 @@
   const nav = wizard.querySelector("[data-wizard-nav]");
   const btnBack = wizard.querySelector("[data-wizard-back]");
   const btnNext = wizard.querySelector("[data-wizard-next]");
-  const languageLinks = document.querySelectorAll("[data-language-link]");
+  const languageLinks = findLanguageLinks();
 
   let currentStep = null;
+
+  /**
+   * The language links (DE, EN, …) are regular entries of the theme's
+   * masthead navigation (_data/navigation.yml), e.g. "/swiyu-support-wizard/de/".
+   * Mark the active one and set the language attributes for screen readers.
+   */
+  function findLanguageLinks() {
+    const languages = wizard.dataset.languages.split(" ");
+    const links = [];
+
+    for (const link of document.querySelectorAll(".masthead a")) {
+      if (link.origin !== location.origin) continue;
+
+      const lang = link.pathname.match(/\/([a-z]{2})\/$/)?.[1];
+      if (!languages.includes(lang)) continue;
+
+      link.lang = lang;
+      link.hreflang = lang;
+      if (lang === wizard.dataset.lang) link.setAttribute("aria-current", "true");
+      links.push(link);
+    }
+
+    return links;
+  }
 
   function stepFromHash() {
     const id = decodeURIComponent(location.hash.slice(1));
@@ -24,6 +48,7 @@
 
   function render() {
     const step = stepFromHash();
+    const isInitialRender = currentStep === null;
     const changed = step !== currentStep;
     currentStep = step;
 
@@ -38,7 +63,7 @@
 
     // Move the focus to the new step so screen reader users notice the change.
     // Skip it on the initial page load to not interfere with normal page reading.
-    if (changed && step !== firstStep) {
+    if (changed && !isInitialRender) {
       step.querySelector("[data-step-heading]")?.focus();
     }
   }

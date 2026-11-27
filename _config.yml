@@ -1,16 +1,58 @@
-title: swiyu Support Wizard
+# Look & feel is aligned with the swiyu technical documentation
+# (https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io):
+# same theme, version, skin, logo and footer.
+remote_theme: "mmistakes/minimal-mistakes@4.28.0"
+minimal_mistakes_skin: "default"
 
-# The site is served by GitHub Pages under
-# https://swiyu-admin-ch.github.io/swiyu-support-wizard/
+# Site Settings
+locale: "de-CH"
+title: "swiyu Support"
+title_separator: "-"
+name: "Fachbereich e-ID"
+description: "Support wizard for organizations using swiyu"
+url: "https://swiyu-admin-ch.github.io"
+# The site is served under https://swiyu-admin-ch.github.io/swiyu-support-wizard/
 # Set baseurl to "" if a custom domain is used later on.
 baseurl: "/swiyu-support-wizard"
+repository: "swiyu-admin-ch/swiyu-support-wizard"
+logo: "/assets/images/swiyu_logo_88_88.jpg"
+masthead_title: swiyu
+copyright: "Swiss Confederation"
+copyright_url: https://www.eid.admin.ch/en/rechtliches-e
+search: false
+atom_feed:
+  hide: true
 
+# Wizard
 languages:
   - de
   - en
 default_lang: de
 
-github_repo: https://github.com/swiyu-admin-ch/swiyu-support-wizard
+# Site Footer
+footer:
+  links:
+    - label: "Feedback and Contributions"
+      icon: "fab fa-fw fa-github"
+      url: https://github.com/swiyu-admin-ch/swiyu-support-wizard
+    - label: "System Status"
+      icon: "fab fa-fw fa-github"
+      url: https://github.com/orgs/swiyu-admin-ch/discussions/12?sort=new
+    - label: "Community"
+      icon: "fab fa-fw fa-github"
+      url: https://github.com/swiyu-admin-ch/community
+
+# Conversion
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Outputting
+timezone: Europe/Zurich
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
 
 exclude:
   - README.md
@@ -18,3 +60,15 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - _site
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      classes: wide
+      author_profile: false
+      share: false
+      read_time: false
+      related: false

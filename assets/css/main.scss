@@ -1,0 +1,75 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* ---------- Support wizard ---------- */
+
+.wizard {
+  /* The theme's reset sets `section { display: block }`, which overrides
+     the `hidden` attribute used to show one step at a time. */
+  [hidden] {
+    display: none !important;
+  }
+
+  .step h2 {
+    margin-top: 0;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  .wizard__option {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    max-width: 40em;
+    margin: 0 0 0.5em;
+    padding: 0.75em 1em;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-weight: normal;
+    cursor: pointer;
+
+    &:hover,
+    &:has(input:checked) {
+      border-color: $primary-color;
+    }
+
+    &:has(input:checked) {
+      background-color: mix(#fff, $primary-color, 90%);
+    }
+
+    input {
+      margin: 0;
+      width: auto;
+    }
+  }
+
+  .wizard__nav {
+    display: flex;
+    gap: 0.75em;
+    margin-top: 1.5em;
+  }
+}
+
+/* Highlight the active language in the masthead. */
+.masthead__menu-item a[aria-current="true"] {
+  font-weight: bold;
+}

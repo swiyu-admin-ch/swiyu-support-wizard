@@ -1,38 +1,40 @@
-{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign t = site.data.i18n -%}
+{%- assign lang = page.lang -%}
 {%- comment -%}
-  Renders the decision tree from _data/wizard.yml.
-  Only the first step is visible initially; assets/js/wizard.js handles navigation.
+  Renders the decision tree from _data/wizard.yml with the classes of the
+  Minimal Mistakes theme. Only the first step is visible initially;
+  assets/js/wizard.js handles the navigation.
 {%- endcomment -%}
-<div class="wizard content" data-wizard>
+<div class="wizard" data-wizard data-lang="{{ lang }}" data-languages="{{ site.languages | join: ' ' }}">
   {%- for step in site.data.wizard %}
   <section id="{{ step.id }}" class="step"{% if step.options == nil %} data-result{% endif %}{% unless forloop.first %} hidden{% endunless %}>
     {%- if step.options %}
     <fieldset>
-      <legend><h2 tabindex="-1" data-step-heading>{{ step.title[page.lang] }}</h2></legend>
+      <legend><h2 tabindex="-1" data-step-heading>{{ step.title[lang] }}</h2></legend>
       {%- for option in step.options %}
-      <label class="option">
+      <label class="wizard__option">
         <input type="radio" name="{{ step.id }}" value="{{ forloop.index }}" data-next="{{ option.next }}" />
-        <span>{{ option.label[page.lang] }}</span>
+        <span>{{ option.label[lang] }}</span>
       </label>
       {%- endfor %}
     </fieldset>
     {%- else %}
-    <h2 tabindex="-1" data-step-heading>{{ step.title[page.lang] }}</h2>
-    <div class="info-box">
-      {{ step.body[page.lang] | markdownify }}
+    <h2 tabindex="-1" data-step-heading>{{ step.title[lang] }}</h2>
+    <div class="notice--info">
+      {{ step.body[lang] | markdownify }}
     </div>
-    <a href="{{ t.support_form_url }}" class="btn btn-primary">{{ t.support_form_label }}</a>
+    <p><a href="{{ t.support_form_url[lang] }}" class="btn btn--primary btn--large">{{ t.support_form_label[lang] }}</a></p>
     {%- endif %}
   </section>
   {%- endfor %}
 
   <noscript>
-    <p>{{ t.noscript }} <a href="{{ t.support_form_url }}">{{ t.support_form_label }}</a></p>
+    <p>{{ t.noscript[lang] }} <a href="{{ t.support_form_url[lang] }}">{{ t.support_form_label[lang] }}</a></p>
   </noscript>
 
-  <nav class="wizard-nav" hidden data-wizard-nav>
-    <button type="button" class="btn btn-secondary" data-wizard-back hidden>{{ t.back }}</button>
-    <button type="button" class="btn btn-primary" data-wizard-next disabled>{{ t.next }}</button>
+  <nav class="wizard__nav" hidden data-wizard-nav>
+    <button type="button" class="btn btn--inverse" data-wizard-back hidden>{{ t.back[lang] }}</button>
+    <button type="button" class="btn btn--primary" data-wizard-next disabled>{{ t.next[lang] }}</button>
   </nav>
 </div>
 <script src="{{ '/assets/js/wizard.js' | relative_url }}" defer></script>

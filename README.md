@@ -3,17 +3,27 @@
 Support wizard for organizations using swiyu. The site is built with [Jekyll](https://jekyllrb.com/)
 and published via GitHub Pages — GitHub builds it automatically, there is no build step to run yourself.
 
+The look & feel matches the [swiyu technical documentation](https://swiyu-admin-ch.github.io/)
+([repository](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io)): both use the
+[Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme in the same version,
+with the same skin, logo, masthead and footer. When the documentation changes its theme
+version or settings, update `remote_theme` and the related settings in `_config.yml` as well.
+
 ## Structure
 
-| Path                    | Purpose                                                    |
-| ----------------------- | ---------------------------------------------------------- |
-| `_data/wizard.yml`      | Decision tree: questions, options and result pages (DE/EN) |
-| `_data/i18n/*.yml`      | UI texts per language (title, buttons, footer, …)          |
-| `_layouts/default.html` | Page skeleton (header, hero, content, footer)              |
-| `_includes/`            | Header, hero, footer and the wizard template               |
-| `de/`, `en/`            | One page per language                                      |
-| `index.html`            | Redirects to the language matching the browser settings    |
-| `assets/`               | CSS, JavaScript (step navigation) and images               |
+| Path                        | Purpose                                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| `_data/wizard.yml`          | Decision tree: questions, options and result pages (DE/EN) |
+| `_data/i18n.yml`            | UI texts of the wizard (buttons, support form link, …)     |
+| `_data/navigation.yml`      | Masthead links, including the language switch              |
+| `_includes/wizard.html`     | Wizard template                                            |
+| `_includes/head/custom.html`| Favicons and language alternates                           |
+| `de/`, `en/`                | One page per language (title and intro in the front matter)|
+| `index.html`                | Redirects to the language matching the browser settings    |
+| `assets/css/main.scss`      | Theme styles plus the few wizard-specific styles           |
+| `assets/js/wizard.js`       | Step navigation                                            |
+
+Header, hero and footer come from the theme; there is no custom layout.
 
 ### Editing the wizard
 
@@ -24,25 +34,31 @@ All questions and answers live in `_data/wizard.yml`. The first entry is the sta
 ### Adding a language
 
 1. Add the language code to `languages` in `_config.yml`.
-2. Add `_data/i18n/<lang>.yml`.
-3. Add the texts for `<lang>` in `_data/wizard.yml`.
-4. Add `<lang>/index.html` (copy of `de/index.html` with `lang` and `permalink` adjusted).
+2. Add the texts for the new language in `_data/wizard.yml` and `_data/i18n.yml`.
+3. Add `<lang>/index.html` (copy of `de/index.html` with `lang`, `locale`, `permalink`, `title` and `excerpt` adjusted).
+4. Add the language link to `_data/navigation.yml`.
 
 ## Development
 
 Run the site locally with Docker (no Ruby installation needed):
 
 ```sh
-docker run --rm -it -p 4000:4000 -v "$PWD":/site -w /site ruby:3.3 \
-  sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0"
+docker run --rm -it \
+  --network host \
+  -v /run/systemd/resolve/stub-resolv.conf:/etc/resolv.conf:ro \
+  -e http_proxy -e https_proxy -e no_proxy \
+  -v "$PWD":/site -w /site \
+  -v jekyll-gems:/usr/local/bundle \
+  ruby:3.3 \
+  sh -c "bundle install && bundle exec jekyll serve --host 127.0.0.1"
 ```
 
-or, with Ruby and Bundler installed:
-
-```sh
-bundle install
-bundle exec jekyll serve
-```
+- `--network host`, the `resolv.conf` mount and the `*_proxy` variables are only needed behind
+  the federal proxy: they let the container use the proxy and the host's DNS (the default
+  Docker DNS servers cannot resolve the proxy host). Elsewhere, `-p 4000:4000` and
+  `--host 0.0.0.0` are enough.
+- The `jekyll-gems` volume caches the gems, so only the first start takes a few minutes.
+- The theme is downloaded from GitHub on every build (`remote_theme`), so network access is required.
 
 Then open http://localhost:4000/swiyu-support-wizard/ — the path matches the one on GitHub Pages.
 

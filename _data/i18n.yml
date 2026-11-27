@@ -1,0 +1,16 @@
+# UI texts of the wizard, per language.
+back:
+  de: Zurück
+  en: Back
+next:
+  de: Weiter
+  en: Next
+noscript:
+  de: "Für diesen Assistenten wird JavaScript benötigt. Sie können das Supportformular auch direkt öffnen:"
+  en: "This assistant requires JavaScript. You can also open the support form directly:"
+support_form_url:
+  de: https://swiyu.admin.ch/de/support-form
+  en: https://swiyu.admin.ch/en/support-form
+support_form_label:
+  de: Weiter zum Supportformular
+  en: Go to the support form

@@ -1,0 +1,10 @@
+# Header navigation
+main:
+  - title: "Documentation"
+    url: https://swiyu-admin-ch.github.io/
+  - title: "DE"
+    description: "Deutsch"
+    url: /de/
+  - title: "EN"
+    description: "English"
+    url: /en/
