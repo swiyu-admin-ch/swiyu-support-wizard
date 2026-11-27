@@ -1,0 +1,20 @@
+title: swiyu Support Wizard
+
+# The site is served by GitHub Pages under
+# https://swiyu-admin-ch.github.io/swiyu-support-wizard/
+# Set baseurl to "" if a custom domain is used later on.
+baseurl: "/swiyu-support-wizard"
+
+languages:
+  - de
+  - en
+default_lang: de
+
+github_repo: https://github.com/swiyu-admin-ch/swiyu-support-wizard
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

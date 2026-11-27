@@ -1,0 +1,67 @@
+# Decision tree of the support wizard.
+#
+# - The first step in this list is the starting point.
+# - A step with `options` is a question; each option points to the `id`
+#   of the next step via `next`.
+# - A step without `options` is a result page. Its `body` is Markdown.
+# - Every text is maintained per language (keys must match `languages`
+#   in _config.yml).
+
+- id: q1
+  title:
+    de: Was für ein Anliegen haben Sie?
+    en: What is your request about?
+  options:
+    - next: res_general
+      label:
+        de: Mehr Informationen, Fragen & Feedback
+        en: More information, questions & feedback
+    - next: q2_onboarding
+      label:
+        de: Problem bei Onboarding & Integration
+        en: Problem with onboarding & integration
+    - next: res_incident
+      label:
+        de: Störung bei der Nutzung
+        en: Disruption during use
+
+- id: q2_onboarding
+  title:
+    de: Worum geht es?
+    en: What is it about?
+  options:
+    - next: res_incident
+      label:
+        de: Problem e-Portal
+        en: Problem with the e-Portal
+    - next: res_incident
+      label:
+        de: Problem swiyu Service Portal
+        en: Problem with the swiyu Service Portal
+
+- id: res_general
+  title:
+    de: Informationen und Unterstützung
+    en: Information and support
+  # TODO: replace with the actual content
+  body:
+    de: |
+      Viele Fragen werden bereits in der Dokumentation beantwortet.
+    en: |
+      Many questions are already answered in the documentation.
+
+- id: res_incident
+  title:
+    de: Informationen und Unterstützung
+    en: Information and support
+  body:
+    de: |
+      **Bitte prüfen Sie vorab folgende Punkte:**
+
+      Ist die Vertrauensinfrastruktur verfügbar?
+      [↗ Health Dashboard](https://status.swiyu.admin.ch)
+    en: |
+      **Please check the following first:**
+
+      Is the trust infrastructure available?
+      [↗ Health Dashboard](https://status.swiyu.admin.ch)
