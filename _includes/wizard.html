@@ -2,28 +2,60 @@
 {%- assign lang = page.lang -%}
 {%- comment -%}
   Renders the decision tree from _data/wizard.yml with the classes of the
-  Minimal Mistakes theme. Only the first step is visible initially;
-  assets/js/wizard.js handles the navigation.
+  Minimal Mistakes theme. Every node with `options` becomes a question step,
+  every node with `result` a result step. Only the first step is visible
+  initially; assets/js/wizard.js handles navigation and breadcrumb.
 {%- endcomment -%}
 <div class="wizard" data-wizard data-lang="{{ lang }}" data-languages="{{ site.languages | join: ' ' }}">
-  {%- for step in site.data.wizard %}
-  <section id="{{ step.id }}" class="step"{% if step.options == nil %} data-result{% endif %}{% unless forloop.first %} hidden{% endunless %}>
-    {%- if step.options %}
+  <nav class="breadcrumbs wizard__breadcrumbs" aria-label="{{ t.breadcrumb_label[lang] }}" hidden data-wizard-breadcrumbs>
+    <ol></ol>
+  </nav>
+  <template data-wizard-start-label>{{ t.breadcrumb_start[lang] }}</template>
+
+  {%- for node in site.data.wizard %}
+  {%- assign heading = node.question[lang] | default: node.label[lang] %}
+  {%- assign crumb = node.breadcrumb[lang] | default: node.label[lang] %}
+  <section id="{{ node.id }}" class="step"{% if node.result %} data-result{% endif %} data-breadcrumb="{{ crumb | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+    {%- if node.options %}
     <fieldset>
-      <legend><h2 tabindex="-1" data-step-heading>{{ step.title[lang] }}</h2></legend>
-      {%- for option in step.options %}
+      <legend><h2 tabindex="-1" data-step-heading>{{ heading }}</h2></legend>
+      {%- for option_id in node.options %}
+      {%- assign option = site.data.wizard | where: "id", option_id | first %}
       <label class="wizard__option">
-        <input type="radio" name="{{ step.id }}" value="{{ forloop.index }}" data-next="{{ option.next }}" />
+        <input type="radio" name="step-{{ node.id }}" value="{{ option.id }}" />
         <span>{{ option.label[lang] }}</span>
       </label>
       {%- endfor %}
     </fieldset>
     {%- else %}
-    <h2 tabindex="-1" data-step-heading>{{ step.title[lang] }}</h2>
-    <div class="notice--info">
-      {{ step.body[lang] | markdownify }}
+    <h2 tabindex="-1" data-step-heading>{{ heading }}</h2>
+    <div class="notice wizard__result">
+      {%- for block in node.result.content %}
+      {%- if block.text %}
+      {{ block.text[lang] | markdownify }}
+      {%- elsif block.subtitle %}
+      <p class="wizard__subtitle"><strong>{{ block.subtitle[lang] }}</strong></p>
+      {%- elsif block.check %}
+      <p class="wizard__check">{{ block.check[lang] }}</p>
+      {%- elsif block.link %}
+      {%- assign url = block.link.urls[lang] | default: block.link.url %}
+      <p class="wizard__link"><a href="{{ url }}"><i class="fas fa-fw fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ block.link.label[lang] }}</a></p>
+      {%- endif %}
+      {%- endfor %}
     </div>
-    <p><a href="{{ t.support_form_url[lang] }}" class="btn btn--primary btn--large">{{ t.support_form_label[lang] }}</a></p>
+    {%- if node.result.after %}
+    {{ node.result.after[lang] | markdownify }}
+    {%- endif %}
+    {%- if node.result.support_form %}
+    <p>
+      <a
+        href="{{ t.support_form_url[lang] }}"
+        class="btn btn--primary btn--large"
+        data-form-variant="{{ node.result.support_form.variant }}"
+        data-forward-to="{{ node.result.support_form.forward_to }}"
+      >{{ t.support_form_label[lang] }}</a>
+    </p>
+    {%- endif %}
     {%- endif %}
   </section>
   {%- endfor %}

@@ -13,12 +13,12 @@ version or settings, update `remote_theme` and the related settings in `_config.
 
 | Path                        | Purpose                                                    |
 | --------------------------- | ---------------------------------------------------------- |
-| `_data/wizard.yml`          | Decision tree: questions, options and result pages (DE/EN) |
+| `_data/wizard.yml`          | Decision tree: questions, options and result pages         |
 | `_data/i18n.yml`            | UI texts of the wizard (buttons, support form link, …)     |
 | `_data/navigation.yml`      | Masthead links, including the language switch              |
 | `_includes/wizard.html`     | Wizard template                                            |
 | `_includes/head/custom.html`| Favicons and language alternates                           |
-| `de/`, `en/`                | One page per language (title and intro in the front matter)|
+| `de/`, `fr/`, `it/`, `en/`  | One page per language (title and intro in the front matter)|
 | `index.html`                | Redirects to the language matching the browser settings    |
 | `assets/css/main.scss`      | Theme styles plus the few wizard-specific styles           |
 | `assets/js/wizard.js`       | Step navigation                                            |
@@ -27,9 +27,9 @@ Header, hero and footer come from the theme; there is no custom layout.
 
 ### Editing the wizard
 
-All questions and answers live in `_data/wizard.yml`. The first entry is the start step,
-`next` links an option to the following step, and steps without `options` are result pages
-(their `body` is Markdown).
+All questions and answers live in `_data/wizard.yml`. The source of the texts is the Confluence
+page "B2B wizard RESULTS TEXTS" (e-ID Teamspace); the ids in the file match the ids used there
+and appear in the URL (e.g. `/de/#1.2.3`). The format is documented at the top of the file.
 
 ### Adding a language
 

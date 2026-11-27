@@ -26,6 +26,8 @@ atom_feed:
 # Wizard
 languages:
   - de
+  - fr
+  - it
   - en
 default_lang: de
 
@@ -61,6 +63,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - _site
+  - temp_docs
 
 defaults:
   - scope:

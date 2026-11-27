@@ -1,67 +1,607 @@
 # Decision tree of the support wizard.
 #
-# - The first step in this list is the starting point.
-# - A step with `options` is a question; each option points to the `id`
-#   of the next step via `next`.
-# - A step without `options` is a result page. Its `body` is Markdown.
-# - Every text is maintained per language (keys must match `languages`
-#   in _config.yml).
+# Source: Confluence "B2B wizard RESULTS TEXTS" (e-ID Teamspace). The ids match
+# the ids used there, so changes can be traced back to the table. Items marked
+# as "not yet publishable" (grey) in the table are intentionally left out.
+#
+# Every node is either a question (`options`) or a result (`result`):
+#
+#   id          Id from the Confluence table; also used in the URL (#1.2.3).
+#   label       Text of the option that leads to this node.
+#   breadcrumb  Shorter text for the breadcrumb (optional, defaults to `label`).
+#   question    Heading of a question step (optional, defaults to `label`).
+#   options     Ids of the nodes that can be selected in this step.
+#   result      Content of a result step:
+#     content       Blocks shown in the grey box, in this order:
+#                     text      Paragraph (Markdown).
+#                     subtitle  Intermediate title.
+#                     check     Check question; usually followed by links.
+#                     link      `label` and either `url` (all languages) or
+#                               `urls` (one per language).
+#     after         Text shown below the grey box (optional, Markdown).
+#     support_form  Shows the button to the support form (optional):
+#                     variant     Form version: A (simple) or B (detailed).
+#                     forward_to  Team the request is forwarded to.
+#
+# All texts are maintained per language (de, en, fr, it).
 
-- id: q1
-  title:
+# ---------------------------------------------------------------------------
+# 1 — Start
+# ---------------------------------------------------------------------------
+
+- id: "1"
+  question:
     de: Was für ein Anliegen haben Sie?
-    en: What is your request about?
-  options:
-    - next: res_general
-      label:
-        de: Mehr Informationen, Fragen & Feedback
-        en: More information, questions & feedback
-    - next: q2_onboarding
-      label:
-        de: Problem bei Onboarding & Integration
-        en: Problem with onboarding & integration
-    - next: res_incident
-      label:
-        de: Störung bei der Nutzung
-        en: Disruption during use
+    en: What is your concern?
+    fr: Quelle est votre demande ?
+    it: Qual è la sua richiesta?
+  options: ["1.1", "1.2", "1.3"]
 
-- id: q2_onboarding
-  title:
-    de: Worum geht es?
-    en: What is it about?
-  options:
-    - next: res_incident
-      label:
-        de: Problem e-Portal
-        en: Problem with the e-Portal
-    - next: res_incident
-      label:
-        de: Problem swiyu Service Portal
-        en: Problem with the swiyu Service Portal
+# ---------------------------------------------------------------------------
+# 1.1 — More information, questions & feedback
+# ---------------------------------------------------------------------------
 
-- id: res_general
-  title:
-    de: Informationen und Unterstützung
-    en: Information and support
-  # TODO: replace with the actual content
-  body:
-    de: |
-      Viele Fragen werden bereits in der Dokumentation beantwortet.
-    en: |
-      Many questions are already answered in the documentation.
+- id: "1.1"
+  label:
+    de: Mehr Informationen, Fragen & Feedback
+    en: More information, questions & feedback
+    fr: Informations complémentaires, questions et retours
+    it: Maggiori informazioni, domande e feedback
+  options: ["1.1.1", "1.1.2", "1.1.3"]
 
-- id: res_incident
-  title:
-    de: Informationen und Unterstützung
-    en: Information and support
-  body:
-    de: |
-      **Bitte prüfen Sie vorab folgende Punkte:**
+- id: "1.1.1"
+  label:
+    de: Zeitplan & Roadmap
+    en: Timeline & roadmap
+    fr: Calendrier et feuille de route
+    it: Tempistiche e roadmap
+  result:
+    content:
+      - text:
+          de: "Die nächsten Meilensteine sowie geplante technische Änderungen finden Sie hier:"
+          en: "You'll find the next milestones and planned technical changes here:"
+          fr: "Vous trouverez ici les prochaines étapes clés ainsi que les modifications techniques prévues :"
+          it: "Qui trova le prossime tappe fondamentali e le modifiche tecniche pianificate:"
+      # Not yet publishable: "Fahrplan e-ID & swiyu Vertrauensinfrastruktur" (link missing)
+      - link:
+          label:
+            de: Roadmap auf GitHub
+            en: Roadmap on GitHub
+            fr: Feuille de route sur GitHub
+            it: Roadmap su GitHub
+          url: https://github.com/orgs/swiyu-admin-ch/projects/1
+      - link:
+          label:
+            de: Release Announcement auf GitHub
+            en: Release Announcement on GitHub
+            fr: Annonces de version sur GitHub
+            it: Annunci di rilascio su GitHub
+          url: https://github.com/orgs/swiyu-admin-ch/discussions/11?sort=new
 
-      Ist die Vertrauensinfrastruktur verfügbar?
-      [↗ Health Dashboard](https://status.swiyu.admin.ch)
-    en: |
-      **Please check the following first:**
+- id: "1.1.2"
+  label:
+    de: Feature Request / Idee
+    en: Feature Request / Idea
+    fr: Demande de fonctionnalité / idée
+    it: Richiesta di funzionalità / idea
+  result:
+    content:
+      - subtitle:
+          de: "Anregungen und Verbesserungsvorschläge:"
+          en: "Suggestions and improvement ideas:"
+          fr: "Suggestions et propositions d'amélioration :"
+          it: "Suggerimenti e proposte di miglioramento:"
+      - text:
+          de: Wir nehmen Anregungen und Verbesserungsvorschläge gerne entgegen. Prüfen Sie zuerst, ob Ihr Anliegen bereits diskutiert wird — falls nicht, eröffnen Sie gerne einen neuen Thread.
+          en: We welcome suggestions and improvement ideas. Please check first whether your topic is already being discussed — if not, feel free to open a new thread.
+          fr: Nous accueillons volontiers vos suggestions et propositions d'amélioration. Veuillez d'abord vérifier si votre sujet est déjà discuté — sinon, n'hésitez pas à ouvrir un nouveau fil de discussion.
+          it: Accogliamo volentieri suggerimenti e proposte di miglioramento. Si prega di verificare innanzitutto se la sua richiesta è già stata discussa — in caso contrario, può aprire un nuovo thread.
+      - link:
+          label:
+            de: GitHub Discussions
+            en: GitHub Discussions
+            fr: GitHub Discussions
+            it: GitHub Discussions
+          url: https://github.com/orgs/swiyu-admin-ch/discussions/categories/ideas
 
-      Is the trust infrastructure available?
-      [↗ Health Dashboard](https://status.swiyu.admin.ch)
+- id: "1.1.3"
+  label:
+    de: Andere Anfragen / Feedback
+    en: Other Requests / Feedback
+    fr: Autres demandes / feedback
+    it: Altre richieste / feedback
+  result:
+    content:
+      - subtitle:
+          de: "Wählen Sie die passende Anlaufstelle:"
+          en: "Choose the right point of contact:"
+          fr: "Choisissez le point de contact adapté :"
+          it: "Scegliere il punto di contatto adatto:"
+      - text:
+          de: "Haben Sie eine technische bzw. code-bezogene Frage? Schauen Sie zuerst, ob sie in der Community bereits beantwortet wurde — sonst stellen Sie sie gerne dort:"
+          en: "Do you have a technical or code-related question? Please check first whether it's already been answered in the community — if not, feel free to ask it there:"
+          fr: "Avez-vous une question technique ou liée au code ? Vérifiez d'abord si elle a déjà trouvé réponse au sein de la communauté — sinon, posez-la volontiers là-bas :"
+          # Typo "se se" from the source table fixed.
+          it: "Ha una domanda tecnica o relativa al codice? Si prega di verificare innanzitutto se questa domanda ha già ricevuto risposta nella community — in caso contrario, può porre il suo quesito qui:"
+      - link:
+          label:
+            de: GitHub Discussions
+            en: GitHub Discussions
+            fr: GitHub Discussions
+            it: GitHub Discussions
+          url: https://github.com/orgs/swiyu-admin-ch/discussions
+      - text:
+          de: Möchten Sie uns mitteilen, wie zufrieden Sie mit swiyu sind, oder allgemeines Feedback hinterlassen?
+          en: Would you like to tell us how satisfied you are with swiyu, or leave general feedback?
+          fr: Souhaitez-vous nous faire part de votre satisfaction envers swiyu ou laisser un feedback général ?
+          it: Desidera comunicarci il suo grado di soddisfazione riguardo a swiyu o lasciare un feedback generale?
+      - link:
+          label:
+            de: Feedback-Formular
+            en: Feedback Form
+            fr: Formulaire de feedback
+            it: Modulo di feedback
+          # Will be changed with the PROD go-live.
+          urls:
+            de: https://findmind.ch/c/feedback_publicbeta_infr_de
+            en: https://findmind.ch/c/feedback_publicbeta_infr_en
+            fr: https://findmind.ch/c/feedback_publicbeta_infr_fr
+            it: https://findmind.ch/c/feedback_publicbeta_infr_it
+      - text:
+          de: Haben Sie ein anderes Anliegen oder eine Frage, auf die Sie eine Antwort benötigen?
+          en: Do you have a different question or concern that needs a reply?
+          fr: Avez-vous une autre demande ou une question à laquelle vous avez besoin d'une réponse ?
+          it: Ha una richiesta diversa o una domanda per la quale si necessita una risposta?
+    support_form:
+      variant: A
+      forward_to: Fachbereich BJ
+
+# ---------------------------------------------------------------------------
+# 1.2 — Problem with onboarding & integration
+# ---------------------------------------------------------------------------
+
+- id: "1.2"
+  label:
+    de: Problem bei Onboarding & Integration
+    en: Problem with Onboarding & Integration
+    fr: Problème lors de l'onboarding et de l'intégration
+    it: Problema con onboarding e integrazione
+  breadcrumb:
+    de: Onboarding & Integration
+    en: Onboarding & Integration
+    fr: Onboarding et intégration
+    it: Onboarding e integrazione
+  options: ["1.2.1", "1.2.2", "1.2.3", "1.2.4"]
+
+- id: "1.2.1"
+  label:
+    de: Problem e-Portal
+    en: Problem with e-Portal
+    fr: Problème avec e-Portal
+    it: Problema con e-Portal
+  breadcrumb:
+    de: e-Portal
+    en: e-Portal
+    fr: e-Portal
+    it: e-Portal
+  result:
+    content:
+      - subtitle:
+          de: "Wählen Sie die passende Anlaufstelle:"
+          en: "Choose the right point of contact:"
+          fr: "Choisissez le point de contact adapté :"
+          it: "Scelga il punto di contatto adatto:"
+      - text:
+          de: "Bei Fragen oder Problemen mit dem e-Portal (z. B. Geschäftspartner, Rollenverwaltung, usw.) wenden Sie sich bitte an:"
+          en: "For questions or issues with the e-Portal (e.g. business partners, role management, etc.), please contact:"
+          fr: "Pour toute question ou problème concernant e-Portal (p. ex. partenaires commerciaux, gestion des rôles, etc.), veuillez vous adresser à :"
+          it: "Per domande o problemi riguardanti e-Portal (ad es. partner commerciali, gestione dei ruoli, ecc.), rivolgersi a:"
+      - link:
+          label:
+            de: ePortal Support
+            en: ePortal Support
+            fr: ePortal Support
+            it: ePortal Support
+          url: https://eportal.admin.ch/help-and-contact?search=eportal
+      - text:
+          de: "Bei Fragen oder Problemen mit dem Login wenden Sie sich bitte an:"
+          en: "For questions or issues with your login, please contact:"
+          fr: "Pour toute question ou problème de connexion, veuillez vous adresser à :"
+          it: "Per domande o problemi di accesso, rivolgersi a:"
+      - link:
+          label:
+            de: AGOV Support
+            en: AGOV Support
+            fr: AGOV Support
+            it: AGOV Support
+          urls:
+            de: https://help.agov.ch/?c=contact1&l=de
+            en: https://help.agov.ch/?c=contact1&l=en
+            fr: https://help.agov.ch/?c=contact1&l=fr
+            it: https://help.agov.ch/?c=contact1&l=it
+
+- id: "1.2.2"
+  label:
+    de: Problem swiyu Service Portal
+    en: Problem with swiyu Service Portal
+    fr: Problème avec le swiyu Service Portal
+    it: Problema con swiyu Service Portal
+  breadcrumb:
+    de: swiyu Service Portal
+    en: swiyu Service Portal
+    fr: swiyu Service Portal
+    it: swiyu Service Portal
+  result:
+    content:
+      - subtitle:
+          de: "So funktioniert das Service Portal:"
+          en: "How the Service Portal works:"
+          fr: "Comment fonctionne le Service Portal :"
+          it: "Come funziona il Service Portal:"
+      - text:
+          de: "Das Service Portal begleitet Sie bei organisatorischen Schritten — z. B. Registrierung, DID-Slot-Anfrage, Zahlungen sowie periodische Aktualisierung Ihrer Angaben (alle drei Jahre). Die vollständige Anleitung zum Onboarding-Prozess finden Sie hier:"
+          en: "The Service Portal supports you with organisational steps — e.g. registration, requesting a DID slot, payments, and the periodic update of your details (every three years). You'll find the full onboarding guide here:"
+          fr: "Le Service Portal vous accompagne dans les démarches organisationnelles — p. ex. l'inscription, la demande d'un créneau DID, les paiements ainsi que la mise à jour périodique de vos données (tous les trois ans). Vous trouverez ici le guide complet du processus d'onboarding :"
+          it: "Il Service Portal la accompagna negli step organizzativi — ad es. registrazione, richiesta di uno slot DID, pagamenti e aggiornamento periodico dei suoi dati (ogni tre anni). Qui trova la guida completa al processo di onboarding:"
+      - link:
+          label:
+            de: Cookbook Onboarding the swiyu Trust Infrastructure
+            en: Cookbook Onboarding the swiyu Trust Infrastructure
+            fr: Cookbook Onboarding the swiyu Trust Infrastructure
+            it: Cookbook Onboarding the swiyu Trust Infrastructure
+          url: https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/
+      - text:
+          de: |
+            Arbeiten Sie mit einem IT Service Provider zusammen?
+
+            Falls ja, wenden Sie sich bitte zuerst mit Ihrem Anliegen an Ihren IT Service Provider.
+          en: |
+            Do you work with an IT service provider?
+
+            If so, please contact them first with your request.
+          fr: |
+            Travaillez-vous avec un prestataire de services informatiques ?
+
+            Si oui, veuillez d'abord vous adresser à lui.
+          it: |
+            Collabora con un fornitore di servizi IT?
+
+            In caso affermativo, la preghiamo di rivolgersi innanzitutto al fornitore di servizi IT per la sua richiesta.
+    support_form:
+      variant: A
+      forward_to: swiyu L2
+
+- id: "1.2.3"
+  label:
+    de: Problem bei der Integration (z. B. DID erzeugen, Issuer/Verifier in Betrieb nehmen)
+    en: Problem with Integration (e.g. generating a DID, setting up Issuer/Verifier)
+    fr: Problème lors de l'intégration (p. ex. génération d'un DID, mise en service d'un Issuer/Verifier)
+    it: Problema con l'integrazione (ad es. generazione di un DID, messa in funzione di Issuer/Verifier)
+  breadcrumb:
+    de: Integration
+    en: Integration
+    fr: Intégration
+    it: Integrazione
+  result:
+    content:
+      - text:
+          de: "Die entsprechende Dokumentation sowie Anleitungen finden Sie hier:"
+          en: "You'll find the relevant documentation and guides here:"
+          fr: "Vous trouverez ici la documentation et les guides correspondants :"
+          it: "Qui trova la documentazione e le guide corrispondenti:"
+      - link:
+          label:
+            de: Cookbook Onboarding the swiyu Trust Infrastructure
+            en: Cookbook Onboarding the swiyu Trust Infrastructure
+            fr: Cookbook Onboarding the swiyu Trust Infrastructure
+            it: Cookbook Onboarding the swiyu Trust Infrastructure
+          url: https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/
+      - link:
+          label:
+            de: Cookbook Issuer Setup
+            en: Cookbook Issuer Setup
+            fr: Cookbook Issuer Setup
+            it: Cookbook Issuer Setup
+          url: https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-issuer/
+      - link:
+          label:
+            de: Cookbook Verifier Setup
+            en: Cookbook Verifier Setup
+            fr: Cookbook Verifier Setup
+            it: Cookbook Verifier Setup
+          url: https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-verifier/
+      - text:
+          de: "Für Testzwecke stehen Ihnen zwei Applikationen zur Verfügung:"
+          en: "Two applications are available to you for testing purposes:"
+          fr: "Deux applications sont à votre disposition à des fins de test :"
+          it: "Per scopi di test sono a sua disposizione due applicazioni:"
+      - link:
+          label:
+            de: swiyu Application Test
+            en: swiyu Application Test
+            fr: swiyu Application Test
+            it: swiyu Application Test
+          url: https://github.com/swiyu-admin-ch/swiyu-generic-application-test
+      - link:
+          label:
+            de: swiyu Test Wallet
+            en: swiyu Test Wallet
+            fr: swiyu Test Wallet
+            it: swiyu Test Wallet
+          url: https://github.com/swiyu-admin-ch/swiyu-generic-test-wallet
+      - text:
+          de: |
+            Arbeiten Sie mit einem IT Service Provider zusammen?
+
+            Falls ja, wenden Sie sich bitte zuerst mit Ihrem Anliegen an Ihren IT Service Provider.
+          en: |
+            Do you work with an IT service provider?
+
+            If so, please contact them first with your request.
+          fr: |
+            Travaillez-vous avec un prestataire de services informatiques ?
+
+            Si oui, veuillez d'abord vous adresser à lui.
+          it: |
+            Collabora con un fornitore di servizi IT?
+
+            In caso affermativo, la preghiamo di rivolgersi innanzitutto al fornitore di servizi IT per la sua richiesta.
+      - text:
+          de: "Ist Ihr Problem in der Dokumentation nicht abgedeckt oder in der Community noch nicht bekannt? Erstellen Sie gerne ein Issue auf GitHub:"
+          en: "Is your problem not covered in the documentation, or not yet known to the community? Feel free to create an issue on GitHub:"
+          fr: "Votre problème n'est pas couvert par la documentation ou n'est pas encore connu de la communauté ? N'hésitez pas à créer un ticket (issue) sur GitHub :"
+          it: "Il suo problema non è trattato nella documentazione o non è ancora noto alla community? Può creare un ticket su GitHub:"
+      - link:
+          label:
+            de: GitHub Issue erstellen
+            en: Create GitHub Issue
+            fr: Créer un ticket GitHub
+            it: Creare un ticket su GitHub
+          # TODO: verify — the source table links to an external project
+          # (e-Contract/commons-eid), not to a swiyu repository.
+          url: https://github.com/e-Contract/commons-eid/issues
+
+- id: "1.2.4"
+  label:
+    de: Fragen zum Eintrag ins Vertrauensregister
+    en: Questions about the Trust Registry Entry
+    fr: Questions relatives à l'inscription au registre de confiance
+    it: Domande sull'iscrizione al registro di fiducia
+  breadcrumb:
+    de: Eintrag ins Vertrauensregister
+    en: Trust Registry Entry
+    fr: Inscription au registre de confiance
+    it: Iscrizione al registro di fiducia
+  result:
+    content:
+      - subtitle:
+          de: "Aktueller Stand Ihres Antrags:"
+          en: "Status of your application:"
+          fr: "État de votre demande :"
+          it: "Stato della sua richiesta:"
+      - text:
+          de: Der Prüfprozess zur Aufnahme ins Vertrauensregister dauert in der Regel rund 5 Arbeitstage. Bei hohem Antragsvolumen kann es jedoch zu Verzögerungen kommen — wir bitten in diesem Fall um Verständnis. Sobald Ihr Antrag geprüft ist, werden Sie umgehend informiert.
+          en: The review process for entry into the Trust Registry usually takes around 5 working days. If application volume is high, delays may occur — we ask for your understanding in this case. You'll be informed as soon as your application has been reviewed.
+          fr: Le processus de vérification pour l'inscription au registre de confiance dure généralement environ 5 jours ouvrables. En cas de volume élevé de demandes, des retards peuvent survenir — nous vous remercions de votre compréhension dans ce cas. Vous serez informé dès que votre demande aura été examinée.
+          it: Il processo di verifica per l'iscrizione al registro di fiducia richiede generalmente circa 5 giorni lavorativi. In caso di elevato volume di richieste, potrebbero verificarsi ritardi — la ringraziamo per la comprensione in questo caso. Sarà informato non appena la sua richiesta sarà stata esaminata.
+    after:
+      de: Betrifft Ihr Anliegen stattdessen eine Änderung an einem bestehenden Eintrag — zum Beispiel durch eine Fusion, Umstrukturierung, oder weil Sie die Nutzung beenden möchten? Bitte kontaktieren Sie uns über das Formular unten, wir prüfen Ihr Anliegen individuell.
+      en: Does your request instead concern a change to an existing entry — for example due to a merger, restructuring, or because you wish to end your use of the service? Please contact us via the form below; we'll review your request individually.
+      fr: Votre demande concerne-t-elle plutôt une modification d'une inscription existante — par exemple en raison d'une fusion, d'une restructuration, ou parce que vous souhaitez mettre fin à l'utilisation du service ? Veuillez nous contacter via le formulaire ci-dessous ; nous examinerons votre demande au cas par cas.
+      it: La sua richiesta riguarda invece una modifica di un'iscrizione esistente — ad esempio, a seguito di una fusione, una ristrutturazione, o perché desidera cessare l'utilizzo del servizio? La preghiamo di contattarci tramite il modulo sottostante; esamineremo la sua richiesta individualmente.
+    support_form:
+      variant: A
+      forward_to: Fachbereich BJ
+
+# ---------------------------------------------------------------------------
+# 1.3 — Service disruption
+# ---------------------------------------------------------------------------
+
+- id: "1.3"
+  label:
+    de: Störung bei der Nutzung
+    en: Service Disruption
+    fr: Perturbation lors de l'utilisation
+    it: Interruzione d'utilizzo
+  breadcrumb:
+    de: Störung bei der Nutzung
+    en: Service Disruption
+    fr: Perturbation d'utilisation
+    it: Interruzione d'utilizzo
+  # Question 1.3.1 in the source table.
+  question:
+    de: Wer betreut die betroffene IT-Infrastruktur bzw. Applikation (z. B. Konfiguration, Code)?
+    en: Who manages the affected IT infrastructure or application (e.g. configuration, code)?
+    fr: Qui gère l'infrastructure informatique ou l'application concernée (p. ex. configuration, code) ?
+    it: Chi gestisce l'infrastruttura IT o l'applicazione interessata (ad es. configurazione, codice)?
+  options: ["1.3.1.1", "1.3.1.2"]
+
+- id: "1.3.1.1"
+  label:
+    de: Wir selbst — eigenes technisches Personal
+    en: We do — our own technical staff
+    fr: Nous-mêmes — notre propre personnel technique
+    it: Noi stessi — personale tecnico interno
+  breadcrumb:
+    de: Eigener Betrieb
+    en: In-house operation
+    fr: Exploitation interne
+    it: Gestione interna
+  options: ["1.3.1.1.1", "1.3.1.1.2"]
+
+- id: "1.3.1.1.1"
+  label:
+    de: Störung im laufenden Betrieb (Issuer-/Verifier-Funktion beeinträchtigt)
+    en: Disruption in ongoing operations (Issuer/Verifier function impaired)
+    fr: Perturbation en cours d'exploitation (fonction Issuer/Verifier affectée)
+    it: Interruzione durante il funzionamento (funzione Issuer/Verifier compromessa)
+  breadcrumb:
+    de: Störung im laufenden Betrieb
+    en: Disruption in operations
+    fr: Perturbation en exploitation
+    it: Interruzione durante il funzionamento
+  result:
+    content:
+      - subtitle:
+          de: "Bitte prüfen Sie vorab folgende Punkte — damit lässt sich die Ursache oft bereits eingrenzen:"
+          en: "Please check the following points first — this often helps narrow down the cause:"
+          fr: "Veuillez d'abord vérifier les points suivants — cela permet souvent de cerner la cause :"
+          it: "La preghiamo di verificare prima i seguenti punti — questo spesso consente già di individuare la causa:"
+      # Not yet publishable: "Ist die Vertrauensinfrastruktur verfügbar?" / Health Dashboard
+      - check:
+          de: Gab es kürzlich einen neuen Release?
+          en: Has there been a recent release?
+          fr: Y a-t-il eu une nouvelle version récemment ?
+          it: C'è stata una nuova release di recente?
+      - link:
+          label:
+            de: Release Announcement auf GitHub
+            en: Release Announcement on GitHub
+            fr: Annonces de nouvelles versions sur GitHub
+            it: Annunci di rilascio su GitHub
+          url: https://github.com/orgs/swiyu-admin-ch/discussions/11?sort=new
+      - link:
+          label:
+            de: Change Dossiers in GitHub
+            en: Change Dossiers on GitHub
+            fr: Change Dossiers sur GitHub
+            it: Change Dossiers su GitHub
+          url: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/tree/main/_change-dossiers
+      - check:
+          de: Ist das Problem bereits unter den bekannten Problemen aufgeführt?
+          en: Has the problem already been logged as a known issue?
+          fr: Le problème figure-t-il déjà parmi les problèmes connus ?
+          it: Il problema figura già tra i problemi noti?
+      - link:
+          label:
+            de: Known Issues auf GitHub
+            en: Known Issues on GitHub
+            fr: Known Issues sur GitHub
+            it: Known Issues su GitHub
+          url: https://github.com/orgs/swiyu-admin-ch/projects/2/views/2?filterQuery=type%3AKnownIssue
+      - check:
+          de: Wurde die Analyse mit der Test-Wallet durchgeführt?
+          en: Has the analysis been carried out using the Test Wallet?
+          fr: L'analyse a-t-elle été effectuée avec le Test Wallet ?
+          it: L'analisi è stata effettuata con il Test Wallet?
+      - link:
+          label:
+            de: swiyu Test Wallet
+            en: swiyu Test Wallet
+            fr: swiyu Test Wallet
+            it: swiyu Test Wallet
+          url: https://github.com/swiyu-admin-ch/swiyu-generic-test-wallet
+      - check:
+          de: Wurde die Analyse mit der Test-Applikation (Issuer & Verifier) durchgeführt?
+          en: Has the analysis been carried out using the Test Application (Issuer & Verifier)?
+          fr: L'analyse a-t-elle été effectuée avec l'application de test (Issuer & Verifier) ?
+          it: L'analisi è stata effettuata con l'applicazione di test (Issuer & Verifier)?
+      - link:
+          label:
+            de: swiyu Application Test
+            en: swiyu Application Test
+            fr: swiyu Application Test
+            it: swiyu Application Test
+          url: https://github.com/swiyu-admin-ch/swiyu-generic-application-test
+    after:
+      de: Besteht die Störung weiterhin, kontaktieren Sie uns bitte über das Formular unten und schildern Sie das Problem so konkret wie möglich, damit wir auch grössere Vorfälle frühzeitig erkennen. Wir unterstützen Sie gerne bei der Eingrenzung — für das Debugging Ihrer eigenen Infrastruktur bleiben Sie verantwortlich.
+      en: If the disruption persists, please contact us via the form below and describe the problem as specifically as possible, so we can also identify larger incidents early. We're happy to help you narrow down the cause — debugging your own infrastructure remains your responsibility.
+      fr: Si la perturbation persiste, veuillez nous contacter via le formulaire ci-dessous et décrire le problème de la manière la plus précise possible, afin que nous puissions également détecter rapidement d'éventuels incidents majeurs. Nous vous accompagnons volontiers dans la recherche de la cause — le débogage de votre propre infrastructure reste toutefois de votre responsabilité.
+      it: Se l'interruzione persiste, la preghiamo di contattarci tramite il modulo sottostante e di descrivere il problema nel modo più preciso possibile, in modo da poter individuare tempestivamente anche eventuali incidenti di maggiore portata. Siamo lieti di supportarla nella circoscrizione del problema — il debugging della propria infrastruttura rimane tuttavia di sua responsabilità.
+    support_form:
+      # Leads to the urgency assessment (automatic routing still to be implemented).
+      variant: B
+      forward_to: urgency assessment
+
+- id: "1.3.1.1.2"
+  label:
+    de: Fehler in Code / Dokumentation gefunden
+    en: Found an error in the code / documentation
+    fr: Erreur trouvée dans le code / la documentation
+    it: Errore individuato nel codice / nella documentazione
+  breadcrumb:
+    de: Fehler in Code
+    en: Error in the code
+    fr: Erreur dans le code
+    it: Errore nel codice
+  result:
+    content:
+      - text:
+          de: "Erstellen Sie ein Issue im passenden Repository:"
+          en: "Create an issue in the relevant repository:"
+          fr: "Créez une issue dans le repository concerné :"
+          it: "Creare un ticket nel repository corrispondente:"
+      - link:
+          label:
+            de: Alle swiyu Repositories
+            en: All swiyu Repositories
+            fr: Tous les repositories swiyu
+            it: Tutti i repository swiyu
+          url: https://github.com/orgs/swiyu-admin-ch/repositories
+      - text:
+          de: Wählen Sie das Repository, das zu Ihrem Anliegen passt, und öffnen Sie dort im Reiter „Issues“ ein neues Issue.
+          en: Select the repository that matches your request, and open a new issue there under the "Issues" tab.
+          fr: Sélectionnez le dépôt correspondant à votre demande, puis ouvrez un nouveau ticket dans l'onglet « Issues ».
+          it: Selezionare il repository pertinente alla richiesta e aprire lì un nuovo ticket nella scheda "Issues".
+
+- id: "1.3.1.2"
+  label:
+    de: Ein beauftragter Dienstleister
+    en: A commissioned service provider
+    fr: Un prestataire de services mandaté
+    it: Un fornitore di servizi incaricato
+  breadcrumb:
+    de: Beauftragter Dienstleister
+    en: Commissioned Service Provider
+    fr: Prestataire mandaté
+    it: Fornitore incaricato
+  result:
+    content:
+      - text:
+          de: "Wählen Sie die passende Anlaufstelle:"
+          en: "Choose the right point of contact:"
+          fr: "Choisissez le point de contact adapté :"
+          it: "Scegliere il punto di contatto adatto:"
+      - subtitle:
+          de: "Für Privatpersonen und Organisationen:"
+          en: "For individuals and organisations:"
+          fr: "Pour les particuliers et les organisations :"
+          it: "Per privati e organizzazioni:"
+      - text:
+          de: Bitte wenden Sie sich an Ihren Leistungserbringer oder technischen Dienstleister bzw. Integrator.
+          en: Please contact your service provider or technical service provider / integrator.
+          fr: Veuillez vous adresser à votre prestataire de services ou à votre fournisseur technique / intégrateur.
+          it: La preghiamo di rivolgersi al proprio fornitore di servizi IT o al proprio partner tecnico / integratore.
+      - subtitle:
+          de: "Für Verwaltungen:"
+          en: "For government agencies:"
+          fr: "Pour les administrations :"
+          it: "Per le amministrazioni:"
+      - link:
+          label:
+            de: Digitale Verwaltung Schweiz (DVS)
+            en: Digital Public Services Switzerland (DPSS)
+            fr: Administration numérique suisse (ANS)
+            it: Amministrazione digitale Svizzera (ADS)
+          urls:
+            de: https://www.digitale-verwaltung-schweiz.ch/kontakt
+            en: https://www.digital-public-services-switzerland.ch/en/contact
+            fr: https://www.administration-numerique-suisse.ch/fr/contact
+            it: https://www.amministrazione-digitale-svizzera.ch/it/contatto
+      - link:
+          label:
+            de: AGOV
+            en: AGOV
+            fr: AGOV
+            it: AGOV
+          urls:
+            de: https://help.agov.ch/?c=contact1&l=de
+            en: https://help.agov.ch/?c=contact1&l=en
+            fr: https://help.agov.ch/?c=contact1&l=fr
+            it: https://help.agov.ch/?c=contact1&l=it
+      # Not to implement now: "BIT (PONTIS)"
+      - text:
+          de: "Andere: Bitte wenden Sie sich an Ihren zuständigen Integrator."
+          en: "Other: please contact your responsible integrator."
+          fr: "Autres : veuillez vous adresser à votre intégrateur compétent."
+          it: "Altri: rivolgersi al proprio integratore di riferimento."

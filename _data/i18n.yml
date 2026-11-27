@@ -1,16 +1,41 @@
 # UI texts of the wizard, per language.
+#
+# TODO: align with the Confluence page "B2B wizard and support form GENERIC TEXTS"
+# (e-ID Teamspace). The texts below are not taken from there yet.
 back:
   de: Zurück
   en: Back
+  fr: Retour
+  it: Indietro
 next:
   de: Weiter
   en: Next
+  fr: Suivant
+  it: Avanti
+breadcrumb_start:
+  de: Start
+  en: Start
+  fr: Début
+  it: Inizio
+breadcrumb_label:
+  de: Ihre Auswahl
+  en: Your selection
+  fr: Votre sélection
+  it: La sua selezione
 noscript:
   de: "Für diesen Assistenten wird JavaScript benötigt. Sie können das Supportformular auch direkt öffnen:"
   en: "This assistant requires JavaScript. You can also open the support form directly:"
+  fr: "Cet assistant nécessite JavaScript. Vous pouvez également ouvrir directement le formulaire de support :"
+  it: "Questo assistente richiede JavaScript. Può anche aprire direttamente il modulo di supporto:"
+# TODO: final URL of the support form
 support_form_url:
   de: https://swiyu.admin.ch/de/support-form
   en: https://swiyu.admin.ch/en/support-form
+  fr: https://swiyu.admin.ch/fr/support-form
+  it: https://swiyu.admin.ch/it/support-form
+# Button texts from "B2B wizard RESULTS TEXTS".
 support_form_label:
-  de: Weiter zum Supportformular
-  en: Go to the support form
+  de: Weiter zum Support Formular
+  en: Continue to Support Form
+  fr: Accéder au formulaire de support
+  it: Andare al modulo di supporto

@@ -5,6 +5,12 @@ main:
   - title: "DE"
     description: "Deutsch"
     url: /de/
+  - title: "FR"
+    description: "Français"
+    url: /fr/
+  - title: "IT"
+    description: "Italiano"
+    url: /it/
   - title: "EN"
     description: "English"
     url: /en/
