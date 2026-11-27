@@ -4,6 +4,12 @@
   initial-value: #ffffff;
 }
 
+@property --bg-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2f3f3;
+}
+
 @property --fg {
   syntax: "<color>";
   inherits: true;

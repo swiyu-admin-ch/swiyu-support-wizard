@@ -4,12 +4,15 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: var(--default-font-size);
+}
+
 body {
   background-color: var(--bg);
   color: var(--fg);
 
   font-family: var(--font);
-  font-size: var(--default-font-size);
   line-height: var(--line-height);
 
   margin: 0;
