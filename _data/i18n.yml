@@ -39,3 +39,15 @@ support_form_label:
   en: Continue to Support Form
   fr: Accéder au formulaire de support
   it: Andare al modulo di supporto
+# Language switch in the masthead
+language_label:
+  de: Sprache wählen
+  en: Choose language
+  fr: Choisir la langue
+  it: Scegliere la lingua
+# Name of each language, written in that language.
+language_name:
+  de: Deutsch
+  en: English
+  fr: Français
+  it: Italiano

@@ -45,28 +45,9 @@
     return path;
   }
 
-  /**
-   * The language links (DE, EN, …) are regular entries of the theme's
-   * masthead navigation (_data/navigation.yml), e.g. "/swiyu-support-wizard/de/".
-   * Mark the active one and set the language attributes for screen readers.
-   */
+  /** The language links of the masthead (see _includes/masthead.html). */
   function findLanguageLinks() {
-    const languages = wizard.dataset.languages.split(" ");
-    const links = [];
-
-    for (const link of document.querySelectorAll(".masthead a")) {
-      if (link.origin !== location.origin) continue;
-
-      const lang = link.pathname.match(/\/([a-z]{2})\/$/)?.[1];
-      if (!languages.includes(lang)) continue;
-
-      link.lang = lang;
-      link.hreflang = lang;
-      if (lang === wizard.dataset.lang) link.setAttribute("aria-current", "true");
-      links.push(link);
-    }
-
-    return links;
+    return [...document.querySelectorAll("[data-language-link]")];
   }
 
   function stepFromHash() {

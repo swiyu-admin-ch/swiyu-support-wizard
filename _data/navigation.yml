@@ -1,16 +1,5 @@
-# Header navigation
+# Header navigation. The language switch is rendered separately
+# (see _includes/masthead.html) and is not listed here.
 main:
   - title: "Documentation"
     url: https://swiyu-admin-ch.github.io/
-  - title: "DE"
-    description: "Deutsch"
-    url: /de/
-  - title: "FR"
-    description: "Français"
-    url: /fr/
-  - title: "IT"
-    description: "Italiano"
-    url: /it/
-  - title: "EN"
-    description: "English"
-    url: /en/

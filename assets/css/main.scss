@@ -123,7 +123,28 @@ search: false
   }
 }
 
-/* Highlight the active language in the masthead. */
-.masthead__menu-item a[aria-current="true"] {
-  font-weight: bold;
+/* ---------- Language switch (masthead) ---------- */
+
+/* All languages form one navigation item, see _includes/masthead.html. */
+.greedy-nav .language-switch {
+  display: flex;
+  align-items: center;
+
+  a {
+    margin: 0 0.4rem;
+  }
+
+  a[aria-current="true"] {
+    font-weight: bold;
+  }
+}
+
+/* Inside the hamburger menu: keep the languages on one row. */
+.greedy-nav .hidden-links .language-switch {
+  justify-content: center;
+
+  a {
+    margin: 0;
+    padding: 10px 12px;
+  }
 }
