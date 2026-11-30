@@ -14,7 +14,7 @@ version or settings, update `remote_theme` and the related settings in `_config.
 | Path                        | Purpose                                                    |
 | --------------------------- | ---------------------------------------------------------- |
 | `_data/wizard.yml`          | Decision tree: questions, options and result pages         |
-| `_data/i18n.yml`            | UI texts of the wizard (buttons, support form link, …)     |
+| `_data/i18n.yml`            | UI texts of the wizard (buttons, support form URL, …)      |
 | `_data/navigation.yml`      | Masthead links (without the language switch)               |
 | `_data/ui-text.yml`         | Translated theme texts (skip links, menu)                  |
 | `_includes/masthead.html`   | Theme masthead plus the language switch (keep in sync with the theme version) |
@@ -38,9 +38,30 @@ texts needed are in our `_data/ui-text.yml`.
 
 ### Editing the wizard
 
-All questions and answers live in `_data/wizard.yml`. The source of the texts is the Confluence
-page "B2B wizard RESULTS TEXTS" (e-ID Teamspace); the ids in the file match the ids used there
-and appear in the URL (e.g. `/de/#1.2.3`). The format is documented at the top of the file.
+All questions and answers live in `_data/wizard.yml`, the format is documented at the top of
+the file. Sources of the texts (Confluence, e-ID Teamspace):
+
+- "B2B wizard RESULTS TEXTS" → `_data/wizard.yml`. The ids in the file match the ids used
+  there and appear in the URL (e.g. `/de/#1.2.3`). Entries marked as not yet publishable
+  (grey) are left out; they are kept as comments in the file.
+- "B2B wizard and support form GENERIC TEXTS" → `_data/i18n.yml` (buttons, headings,
+  category subline, page title).
+
+Texts not defined in Confluence (e.g. the intro text in the hero, the error message and
+the language names) were written by the development team and are marked as such.
+
+### Support form
+
+All "Continue to support form" buttons lead to the actor support form:
+
+```
+https://ticket.swiyu.admin.ch/actor?topic=wizard&category=other&lang=de
+```
+
+The URL is set once as `support_form_url` in `_data/i18n.yml`; `&lang=` with the language of
+the page is added automatically. The form requires both `topic` and `category`, otherwise it
+shows "Bitte zuerst Thema auswählen". `variant` and `forward_to` in `_data/wizard.yml`
+document the specification but are not passed to the form.
 
 ### Adding a language
 
@@ -77,6 +98,7 @@ Then open http://localhost:4000/.
 ## Deployment
 
 In the repository settings under **Pages**, choose **Deploy from a branch** with `main` and `/ (root)`.
+Every push to `main` is published automatically after 1–2 minutes (see the **Actions** tab).
 
 The repository is private, so GitHub Pages is access-controlled: the site is only visible to
 people with read access to the repository and is served at the root of a `*.pages.github.io`
