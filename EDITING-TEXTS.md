@@ -1,5 +1,7 @@
 # Editing texts in the support wizard
 
+![Editing Texts – beginner's guide to the swiyu Support Wizard](editing-texts-cover.svg)
+
 This guide is for everyone who wants to change texts in the wizard. All you need is a
 browser and a GitHub account with write access to this repository. No programming
 knowledge is required.
