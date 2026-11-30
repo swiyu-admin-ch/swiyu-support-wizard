@@ -72,8 +72,14 @@ docker run --rm -it \
 - The `jekyll-gems` volume caches the gems, so only the first start takes a few minutes.
 - The theme is downloaded from GitHub on every build (`remote_theme`), so network access is required.
 
-Then open http://localhost:4000/swiyu-support-wizard/ — the path matches the one on GitHub Pages.
+Then open http://localhost:4000/.
 
 ## Deployment
 
 In the repository settings under **Pages**, choose **Deploy from a branch** with `main` and `/ (root)`.
+
+The repository is private, so GitHub Pages is access-controlled: the site is only visible to
+people with read access to the repository and is served at the root of a `*.pages.github.io`
+domain (the URL is shown under **Settings → Pages**). For this reason `url` and `baseurl` are
+not set in `_config.yml`; the GitHub Pages build fills them in. All internal links must use
+the `relative_url` / `absolute_url` filters.

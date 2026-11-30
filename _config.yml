@@ -10,10 +10,10 @@ title: "swiyu Support"
 title_separator: "-"
 name: "Fachbereich e-ID"
 description: "Support wizard for organizations using swiyu"
-url: "https://swiyu-admin-ch.github.io"
-# The site is served under https://swiyu-admin-ch.github.io/swiyu-support-wizard/
-# Set baseurl to "" if a custom domain is used later on.
-baseurl: "/swiyu-support-wizard"
+# `url` and `baseurl` are intentionally not set: the GitHub Pages build fills
+# them in (jekyll-github-metadata). The site is private (access-controlled
+# Pages) and served at the root of a *.pages.github.io domain; a fixed
+# baseurl like "/swiyu-support-wizard" would break all links there.
 repository: "swiyu-admin-ch/swiyu-support-wizard"
 logo: "/assets/images/swiyu_logo_88_88.jpg"
 masthead_title: swiyu
