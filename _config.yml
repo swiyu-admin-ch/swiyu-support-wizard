@@ -58,6 +58,8 @@ plugins:
 
 exclude:
   - README.md
+  - EDITING-TEXTS.md
+  - editing-texts-cover.svg
   - LICENSE
   - Gemfile
   - Gemfile.lock

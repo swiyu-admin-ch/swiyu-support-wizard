@@ -38,6 +38,9 @@ texts needed are in our `_data/ui-text.yml`.
 
 ### Editing the wizard
 
+Text editors without development background: see [EDITING-TEXTS.md](EDITING-TEXTS.md)
+for how to change texts directly on GitHub via pull request.
+
 All questions and answers live in `_data/wizard.yml`, the format is documented at the top of
 the file. Sources of the texts (Confluence, e-ID Teamspace):
 

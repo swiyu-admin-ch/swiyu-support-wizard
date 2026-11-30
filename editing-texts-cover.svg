@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Editing Texts – the beginner's guide to the swiyu Support Wizard</title>
+  <desc id="desc">Cover image: a pencil editing a YAML text card with the four languages DE, FR, IT and EN.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b1d4f"/>
+      <stop offset="0.55" stop-color="#d6155f"/>
+      <stop offset="1" stop-color="#e2412b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <circle cx="1080" cy="-40" r="260" fill="#fff" opacity="0.06"/>
+  <circle cx="760" cy="470" r="200" fill="#fff" opacity="0.05"/>
+
+  <!-- Logo mark (swiyu-like vertical bars) -->
+  <g fill="#fff" transform="translate(64 56)">
+    <rect x="0" y="10" width="5" height="22" rx="2.5"/>
+    <rect x="12" y="0" width="5" height="22" rx="2.5"/>
+    <rect x="12" y="30" width="5" height="22" rx="2.5"/>
+    <rect x="24" y="10" width="5" height="22" rx="2.5"/>
+    <rect x="36" y="0" width="5" height="22" rx="2.5"/>
+    <rect x="36" y="30" width="5" height="22" rx="2.5"/>
+    <text x="58" y="36" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700">swiyu</text>
+  </g>
+
+  <!-- Badge -->
+  <g transform="translate(64 128)">
+    <rect width="250" height="38" rx="19" fill="#fff"/>
+    <text x="125" y="25" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#9b1d4f" letter-spacing="1">BEGINNER'S GUIDE</text>
+  </g>
+
+  <!-- Title -->
+  <text x="64" y="240" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#fff">Editing Texts</text>
+  <text x="64" y="292" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#fff" opacity="0.95">in the swiyu Support Wizard</text>
+  <text x="64" y="350" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#fff" opacity="0.85">No coding required · just a browser and a pull request</text>
+
+  <!-- YAML card -->
+  <g transform="translate(700 70)" filter="url(#shadow)">
+    <rect width="420" height="280" rx="14" fill="#fff"/>
+    <rect width="420" height="40" rx="14" fill="#f2f3f3"/>
+    <rect y="26" width="420" height="14" fill="#f2f3f3"/>
+    <circle cx="24" cy="20" r="6" fill="#e2412b"/>
+    <circle cx="44" cy="20" r="6" fill="#f0b429"/>
+    <circle cx="64" cy="20" r="6" fill="#3fa66b"/>
+    <text x="90" y="25" font-family="Menlo, Consolas, monospace" font-size="14" fill="#6f777d">_data/wizard.yml</text>
+
+    <g font-family="Menlo, Consolas, monospace" font-size="17">
+      <text x="24" y="80" fill="#6f777d">- id: <tspan fill="#2f7d95">"1.2.3"</tspan></text>
+      <text x="46" y="110" fill="#6f777d">label:</text>
+      <text x="68" y="140" fill="#6f777d">de: <tspan fill="#3d4144">Integration</tspan></text>
+      <!-- highlighted line being edited -->
+      <rect x="16" y="152" width="388" height="30" rx="6" fill="#d6155f" opacity="0.1"/>
+      <text x="68" y="173" fill="#6f777d">fr: <tspan fill="#3d4144">Intégration</tspan><tspan fill="#d6155f">|</tspan></text>
+      <text x="68" y="206" fill="#6f777d">it: <tspan fill="#3d4144">Integrazione</tspan></text>
+      <text x="68" y="239" fill="#6f777d">en: <tspan fill="#3d4144">Integration</tspan></text>
+    </g>
+  </g>
+
+  <!-- Language chips -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">
+    <g transform="translate(700 372)">
+      <rect width="56" height="30" rx="15" fill="#fff" opacity="0.2"/><text x="28" y="20">DE</text>
+    </g>
+    <g transform="translate(766 372)">
+      <rect width="56" height="30" rx="15" fill="#fff" opacity="0.2"/><text x="28" y="20">FR</text>
+    </g>
+    <g transform="translate(832 372)">
+      <rect width="56" height="30" rx="15" fill="#fff" opacity="0.2"/><text x="28" y="20">IT</text>
+    </g>
+    <g transform="translate(898 372)">
+      <rect width="56" height="30" rx="15" fill="#fff" opacity="0.2"/><text x="28" y="20">EN</text>
+    </g>
+  </g>
+
+  <!-- Pencil -->
+  <g transform="translate(990 196) rotate(35) scale(0.85)" filter="url(#shadow)">
+    <rect x="-14" y="-110" width="28" height="150" rx="3" fill="#f0b429"/>
+    <rect x="-14" y="-110" width="9" height="150" fill="#d99a14"/>
+    <rect x="-14" y="-132" width="28" height="22" rx="4" fill="#e88a9e"/>
+    <rect x="-14" y="-114" width="28" height="8" fill="#b9bcbf"/>
+    <polygon points="-14,40 14,40 0,78" fill="#f3d9a8"/>
+    <polygon points="-5,64 5,64 0,78" fill="#3d4144"/>
+  </g>
+</svg>
