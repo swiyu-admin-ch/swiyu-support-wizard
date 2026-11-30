@@ -1,0 +1,75 @@
+# UI texts of the wizard, per language.
+#
+# Source: Confluence "B2B wizard and support form GENERIC TEXTS" (e-ID Teamspace),
+# unless marked otherwise. The ids in the comments refer to that page.
+
+# 1 / Secondary Button
+back:
+  de: Zurück
+  en: Back
+  fr: Retour
+  it: Indietro
+# 1 / Primary Button
+next:
+  de: Weiter
+  en: Next
+  fr: Suivant
+  it: Avanti
+# 1b — heading of question steps without an own question in _data/wizard.yml.
+question_default:
+  de: Worum geht es?
+  en: What's this about?
+  fr: De quoi s'agit-il ?
+  it: Di cosa si tratta?
+# 1b / 2 — Subline, followed by the selected entries (dynamic).
+category_label:
+  de: "Kategorie:"
+  en: "Category:"
+  fr: "Catégorie :"
+  it: "Categoria:"
+# 2 — Title of every result page.
+result_title:
+  de: Informationen und Unterstützung
+  en: Information and Support
+  fr: Informations et assistance
+  it: Informazioni e assistenza
+# 3 — Primary Button
+support_form_label:
+  de: Weiter zum Support Formular
+  en: Continue to support form
+  fr: Accéder au formulaire de support
+  it: Andare al modulo di supporto
+# Actor support form, used by all buttons; `&lang=de` etc. is added automatically.
+support_form_url: https://ticket.swiyu.admin.ch/actor?topic=wizard&category=other
+
+# --- Not defined in Confluence; written by the development team. -----------
+
+# Shown when "Next" is pressed without selecting an option.
+select_option_error:
+  de: Bitte wählen Sie eine Option aus.
+  en: Please select an option.
+  fr: Veuillez sélectionner une option.
+  it: Selezioni un'opzione.
+noscript:
+  de: "Für diesen Assistenten wird JavaScript benötigt. Sie können das Supportformular auch direkt öffnen:"
+  en: "This assistant requires JavaScript. You can also open the support form directly:"
+  fr: "Cet assistant nécessite JavaScript. Vous pouvez également ouvrir directement le formulaire de support :"
+  it: "Questo assistente richiede JavaScript. Può anche aprire direttamente il modulo di supporto:"
+# Language switch in the masthead
+language_label:
+  de: Sprache wählen
+  en: Choose language
+  fr: Choisir la langue
+  it: Scegliere la lingua
+# Accessible name of the masthead navigation.
+primary_nav_label:
+  de: Hauptnavigation
+  en: Primary navigation
+  fr: Navigation principale
+  it: Navigazione principale
+# Name of each language, written in that language.
+language_name:
+  de: Deutsch
+  en: English
+  fr: Français
+  it: Italiano

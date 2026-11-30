@@ -1,0 +1,34 @@
+# Texts of the Minimal Mistakes theme for the locales used on this site
+# (`locale` in the front matter of de/, en/, fr/, it/index.html).
+#
+# The theme's own _data/ui-text.yml is not loaded with `remote_theme`, so
+# without this file all theme texts fall back to English. Only the keys that
+# appear on our pages are listed; see the theme for all keys.
+
+de-CH:
+  skip_links: Sprunglinks
+  skip_primary_nav: Zur Hauptnavigation springen
+  skip_content: Zum Inhalt springen
+  skip_footer: Zur Fusszeile springen
+  menu_label: Menü ein-/ausblenden
+
+en:
+  skip_links: Skip links
+  skip_primary_nav: Skip to primary navigation
+  skip_content: Skip to content
+  skip_footer: Skip to footer
+  menu_label: Toggle menu
+
+fr-CH:
+  skip_links: Liens d'évitement
+  skip_primary_nav: Aller à la navigation principale
+  skip_content: Aller au contenu
+  skip_footer: Aller au pied de page
+  menu_label: Afficher/masquer le menu
+
+it:
+  skip_links: Link di salto
+  skip_primary_nav: Vai alla navigazione principale
+  skip_content: Vai al contenuto
+  skip_footer: Vai al piè di pagina
+  menu_label: Mostra/nascondi il menu

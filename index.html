@@ -1,0 +1,28 @@
+---
+permalink: /
+layout: null
+---
+{%- assign default_url = '/' | append: site.default_lang | append: '/' | relative_url -%}
+<!doctype html>
+<html lang="{{ site.default_lang }}">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ site.title }}</title>
+    <script>
+      // Pick the language from the browser settings, fall back to the default language.
+      (() => {
+        const available = {{ site.languages | jsonify }};
+        const preferred = (navigator.languages ?? [navigator.language])
+          .map((l) => l.slice(0, 2).toLowerCase())
+          .find((l) => available.includes(l));
+        const lang = preferred ?? {{ site.default_lang | jsonify }};
+        location.replace("{{ '/' | relative_url }}" + lang + "/" + location.hash);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url={{ default_url }}" />
+    <link rel="canonical" href="{{ '/' | append: site.default_lang | append: '/' | absolute_url }}" />
+  </head>
+  <body>
+    <p><a href="{{ default_url }}">{{ site.title }}</a></p>
+  </body>
+</html>

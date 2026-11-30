@@ -1,0 +1,76 @@
+{%- assign t = site.data.i18n -%}
+{%- assign lang = page.lang -%}
+{%- comment -%}
+  Renders the decision tree from _data/wizard.yml with the classes of the
+  Minimal Mistakes theme. Every node with `options` becomes a question step,
+  every node with `result` a result step. Only the first step is visible
+  initially; assets/js/wizard.js handles navigation and the category subline.
+{%- endcomment -%}
+<div class="wizard" data-wizard data-lang="{{ lang }}" data-languages="{{ site.languages | join: ' ' }}">
+  {%- for node in site.data.wizard %}
+  {%- if node.result %}
+    {%- assign heading = t.result_title[lang] %}
+  {%- else %}
+    {%- assign heading = node.question[lang] | default: t.question_default[lang] %}
+  {%- endif %}
+  {%- assign crumb = node.breadcrumb[lang] | default: node.label[lang] %}
+  <section id="{{ node.id }}" class="step"{% if node.result %} data-result{% endif %} data-breadcrumb="{{ crumb | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+    {%- if node.options %}
+    <fieldset>
+      <legend><h2 tabindex="-1" data-step-heading>{{ heading | escape }}</h2></legend>
+      {%- unless forloop.first %}
+      <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
+      {%- endunless %}
+      <p class="wizard__error" id="error-{{ node.id }}" data-wizard-error hidden>{{ t.select_option_error[lang] }}</p>
+      {%- for option_id in node.options %}
+      {%- assign option = site.data.wizard | where: "id", option_id | first %}
+      <label class="wizard__option">
+        <input type="radio" name="step-{{ node.id }}" value="{{ option.id }}" />
+        <span>{{ option.label[lang] | escape }}</span>
+      </label>
+      {%- endfor %}
+    </fieldset>
+    {%- else %}
+    <h2 tabindex="-1" data-step-heading>{{ heading | escape }}</h2>
+    <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
+    <div class="notice wizard__result">
+      {%- for block in node.result.content %}
+      {%- if block.text %}
+      {{ block.text[lang] | markdownify }}
+      {%- elsif block.subtitle %}
+      <p class="wizard__subtitle"><strong>{{ block.subtitle[lang] | escape }}</strong></p>
+      {%- elsif block.check %}
+      <p class="wizard__check">{{ block.check[lang] | escape }}</p>
+      {%- elsif block.link %}
+      {%- assign url = block.link.urls[lang] | default: block.link.url %}
+      <p class="wizard__link"><a href="{{ url }}"><i class="fas fa-fw fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ block.link.label[lang] | escape }}</a></p>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- if node.result.after %}
+    {{ node.result.after[lang] | markdownify }}
+    {%- endif %}
+    {%- if node.result.support_form %}
+    <p>
+      <a
+        href="{{ t.support_form_url | escape }}&amp;lang={{ lang }}"
+        class="btn btn--primary btn--large"
+        data-form-variant="{{ node.result.support_form.variant }}"
+        data-forward-to="{{ node.result.support_form.forward_to }}"
+      >{{ t.support_form_label[lang] }}</a>
+    </p>
+    {%- endif %}
+    {%- endif %}
+  </section>
+  {%- endfor %}
+
+  <noscript>
+    <p>{{ t.noscript[lang] }} <a href="{{ t.support_form_url | escape }}&amp;lang={{ lang }}">{{ t.support_form_label[lang] }}</a></p>
+  </noscript>
+
+  <div class="wizard__nav" hidden data-wizard-nav>
+    <button type="button" class="btn btn--inverse" data-wizard-back hidden>{{ t.back[lang] }}</button>
+    <button type="button" class="btn btn--primary" data-wizard-next>{{ t.next[lang] }}</button>
+  </div>
+</div>
+<script src="{{ '/assets/js/wizard.js' | relative_url }}" defer></script>

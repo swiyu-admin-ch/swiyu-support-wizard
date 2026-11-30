@@ -1,0 +1,156 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* ---------- Support wizard ---------- */
+
+.wizard {
+  /* The theme's reset sets `section { display: block }`, which overrides
+     the `hidden` attribute used to show one step at a time. */
+  [hidden] {
+    display: none !important;
+  }
+
+  .step h2 {
+    margin-top: 0;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  .wizard__option {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    max-width: 40em;
+    margin: 0 0 0.5em;
+    padding: 0.75em 1em;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-weight: normal;
+    cursor: pointer;
+
+    &:hover,
+    &:has(input:checked) {
+      border-color: $primary-color;
+    }
+
+    &:has(input:checked) {
+      background-color: mix(#fff, $primary-color, 90%);
+    }
+
+    /* The theme removes the focus outline of inputs (`input:focus { outline: 0 }`). */
+    &:has(input:focus-visible) {
+      outline: 3px solid $focus-color;
+      outline-offset: 2px;
+    }
+
+    input {
+      margin: 0;
+      width: auto;
+    }
+  }
+
+  .wizard__nav {
+    display: flex;
+    gap: 0.75em;
+    margin-top: 1.5em;
+  }
+
+  /* "Please select an option", see wizard.js. Darkened for WCAG contrast. */
+  .wizard__error {
+    margin: 0 0 0.75em;
+    color: mix(#000, $danger-color, 30%);
+    font-weight: bold;
+  }
+
+  /* Subline "Kategorie: A > B > …" below the step heading. */
+  .wizard__category {
+    margin: -0.5em 0 1.25em;
+    color: $muted-text-color;
+    font-size: $type-size-6;
+  }
+
+  .wizard__result {
+    max-width: 50em;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0 0 0.75em;
+    }
+
+    /* The theme's link colour is too light on the grey notice background
+       (WCAG contrast 4.5:1); this one has 6.5:1, also for visited links. */
+    a {
+      color: $link-color-hover;
+
+      &:hover {
+        color: mix(#000, $link-color, 40%);
+      }
+    }
+  }
+
+  .wizard__subtitle,
+  .wizard__check {
+    margin-top: 1.25em;
+  }
+
+  .wizard__check {
+    font-weight: bold;
+  }
+
+  /* Links that belong to the preceding text or check question. */
+  .wizard__link {
+    margin-left: 0.25em;
+  }
+}
+
+/* ---------- Language switch (masthead) ---------- */
+
+/* All languages form one navigation item, see _includes/masthead.html. */
+.greedy-nav .language-switch {
+  display: flex;
+  align-items: center;
+
+  a {
+    margin: 0 0.4rem;
+  }
+
+  a[aria-current="page"] {
+    font-weight: bold;
+  }
+}
+
+/* Inside the hamburger menu: keep the languages on one row. */
+.greedy-nav .hidden-links .language-switch {
+  justify-content: center;
+
+  a {
+    margin: 0;
+    padding: 10px 12px;
+  }
+}
