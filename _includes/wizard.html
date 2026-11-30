@@ -53,7 +53,7 @@
     {%- if node.result.support_form %}
     <p>
       <a
-        href="{{ t.support_form_url[lang] }}"
+        href="{{ t.support_form_url | escape }}&amp;lang={{ lang }}"
         class="btn btn--primary btn--large"
         data-form-variant="{{ node.result.support_form.variant }}"
         data-forward-to="{{ node.result.support_form.forward_to }}"
@@ -65,7 +65,7 @@
   {%- endfor %}
 
   <noscript>
-    <p>{{ t.noscript[lang] }} <a href="{{ t.support_form_url[lang] }}">{{ t.support_form_label[lang] }}</a></p>
+    <p>{{ t.noscript[lang] }} <a href="{{ t.support_form_url | escape }}&amp;lang={{ lang }}">{{ t.support_form_label[lang] }}</a></p>
   </noscript>
 
   <div class="wizard__nav" hidden data-wizard-nav>

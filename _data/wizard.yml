@@ -22,9 +22,11 @@
 #                     link      `label` and either `url` (all languages) or
 #                               `urls` (one per language).
 #     after         Text shown below the grey box (optional, Markdown).
-#     support_form  Shows the button to the support form (optional):
+#     support_form  Shows the button to the actor support form (optional):
 #                     variant     Form version: A (simple) or B (detailed).
 #                     forward_to  Team the request is forwarded to.
+#                   All buttons lead to the same form, see `support_form_url`
+#                   in _data/i18n.yml.
 #
 # All texts are maintained per language (de, en, fr, it).
 

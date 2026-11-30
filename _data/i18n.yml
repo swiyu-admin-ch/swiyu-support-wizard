@@ -39,12 +39,8 @@ support_form_label:
   en: Continue to support form
   fr: Accéder au formulaire de support
   it: Andare al modulo di supporto
-# TODO: final URL of the support form (not defined in Confluence yet).
-support_form_url:
-  de: https://swiyu.admin.ch/de/support-form
-  en: https://swiyu.admin.ch/en/support-form
-  fr: https://swiyu.admin.ch/fr/support-form
-  it: https://swiyu.admin.ch/it/support-form
+# Actor support form, used by all buttons; `&lang=de` etc. is added automatically.
+support_form_url: https://ticket.swiyu.admin.ch/actor?topic=wizard&category=other
 
 # --- Not defined in Confluence; written by the development team. -----------
 
