@@ -16,7 +16,9 @@ version or settings, update `remote_theme` and the related settings in `_config.
 | `_data/wizard.yml`          | Decision tree: questions, options and result pages         |
 | `_data/i18n.yml`            | UI texts of the wizard (buttons, support form link, …)     |
 | `_data/navigation.yml`      | Masthead links (without the language switch)               |
+| `_data/ui-text.yml`         | Translated theme texts (skip links, menu)                  |
 | `_includes/masthead.html`   | Theme masthead plus the language switch (keep in sync with the theme version) |
+| `_includes/skip-links.html` | Theme skip links with translated label (keep in sync)      |
 | `_includes/wizard.html`     | Wizard template                                            |
 | `_includes/head/custom.html`| Favicons and language alternates                           |
 | `de/`, `fr/`, `it/`, `en/`  | One page per language (title and intro in the front matter)|
@@ -24,9 +26,15 @@ version or settings, update `remote_theme` and the related settings in `_config.
 | `assets/css/main.scss`      | Theme styles plus the few wizard-specific styles           |
 | `assets/js/wizard.js`       | Step navigation                                            |
 
-Header, hero and footer come from the theme; there is no custom layout. The only overridden
-theme file is `_includes/masthead.html`, which adds the language switch as a single navigation
-item so the theme's responsive menu never splits the languages up.
+Header, hero and footer come from the theme; there is no custom layout. Overridden theme files
+(copies, keep them in sync when updating the theme version):
+
+- `_includes/masthead.html` adds the language switch as a single navigation item, so the theme's
+  responsive menu never splits the languages up, and translates the labels.
+- `_includes/skip-links.html` translates the labels.
+
+The theme's own translations (`_data/ui-text.yml`) are not loaded with `remote_theme`, so the
+texts needed are in our `_data/ui-text.yml`.
 
 ### Editing the wizard
 
@@ -37,7 +45,8 @@ and appear in the URL (e.g. `/de/#1.2.3`). The format is documented at the top o
 ### Adding a language
 
 1. Add the language code to `languages` in `_config.yml`.
-2. Add the texts for the new language in `_data/wizard.yml` and `_data/i18n.yml`.
+2. Add the texts for the new language in `_data/wizard.yml`, `_data/i18n.yml`, and `_data/navigation.yml`,
+   and add its locale to `_data/ui-text.yml`.
 3. Add `<lang>/index.html` (copy of `de/index.html` with `lang`, `locale`, `permalink`, `title` and `excerpt` adjusted).
 4. Add the language name to `language_name` in `_data/i18n.yml`.
 

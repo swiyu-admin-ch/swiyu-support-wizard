@@ -17,32 +17,33 @@
   <section id="{{ node.id }}" class="step"{% if node.result %} data-result{% endif %} data-breadcrumb="{{ crumb | escape }}"{% unless forloop.first %} hidden{% endunless %}>
     {%- if node.options %}
     <fieldset>
-      <legend><h2 tabindex="-1" data-step-heading>{{ heading }}</h2></legend>
+      <legend><h2 tabindex="-1" data-step-heading>{{ heading | escape }}</h2></legend>
       {%- unless forloop.first %}
       <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
       {%- endunless %}
+      <p class="wizard__error" id="error-{{ node.id }}" data-wizard-error hidden>{{ t.select_option_error[lang] }}</p>
       {%- for option_id in node.options %}
       {%- assign option = site.data.wizard | where: "id", option_id | first %}
       <label class="wizard__option">
         <input type="radio" name="step-{{ node.id }}" value="{{ option.id }}" />
-        <span>{{ option.label[lang] }}</span>
+        <span>{{ option.label[lang] | escape }}</span>
       </label>
       {%- endfor %}
     </fieldset>
     {%- else %}
-    <h2 tabindex="-1" data-step-heading>{{ heading }}</h2>
+    <h2 tabindex="-1" data-step-heading>{{ heading | escape }}</h2>
     <p class="wizard__category" data-wizard-category>{{ t.category_label[lang] }} <span></span></p>
     <div class="notice wizard__result">
       {%- for block in node.result.content %}
       {%- if block.text %}
       {{ block.text[lang] | markdownify }}
       {%- elsif block.subtitle %}
-      <p class="wizard__subtitle"><strong>{{ block.subtitle[lang] }}</strong></p>
+      <p class="wizard__subtitle"><strong>{{ block.subtitle[lang] | escape }}</strong></p>
       {%- elsif block.check %}
-      <p class="wizard__check">{{ block.check[lang] }}</p>
+      <p class="wizard__check">{{ block.check[lang] | escape }}</p>
       {%- elsif block.link %}
       {%- assign url = block.link.urls[lang] | default: block.link.url %}
-      <p class="wizard__link"><a href="{{ url }}"><i class="fas fa-fw fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ block.link.label[lang] }}</a></p>
+      <p class="wizard__link"><a href="{{ url }}"><i class="fas fa-fw fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ block.link.label[lang] | escape }}</a></p>
       {%- endif %}
       {%- endfor %}
     </div>
@@ -67,9 +68,9 @@
     <p>{{ t.noscript[lang] }} <a href="{{ t.support_form_url[lang] }}">{{ t.support_form_label[lang] }}</a></p>
   </noscript>
 
-  <nav class="wizard__nav" hidden data-wizard-nav>
+  <div class="wizard__nav" hidden data-wizard-nav>
     <button type="button" class="btn btn--inverse" data-wizard-back hidden>{{ t.back[lang] }}</button>
-    <button type="button" class="btn btn--primary" data-wizard-next disabled>{{ t.next[lang] }}</button>
-  </nav>
+    <button type="button" class="btn btn--primary" data-wizard-next>{{ t.next[lang] }}</button>
+  </div>
 </div>
 <script src="{{ '/assets/js/wizard.js' | relative_url }}" defer></script>

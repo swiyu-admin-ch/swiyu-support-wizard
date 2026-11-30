@@ -1,0 +1,12 @@
+{%- comment -%}
+  Copy of _includes/skip-links.html from Minimal Mistakes 4.28.0 (see remote_theme
+  in _config.yml) with a translated aria-label. Keep in sync when updating the theme.
+{%- endcomment -%}
+{% assign locale = include.locale | default: site.locale %}
+<nav class="skip-links" aria-label="{{ site.data.ui-text[locale].skip_links | default: 'Skip links' }}">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">{{ site.data.ui-text[locale].skip_primary_nav | default: 'Skip to primary navigation' }}</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">{{ site.data.ui-text[locale].skip_content | default: 'Skip to content' }}</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">{{ site.data.ui-text[locale].skip_footer | default: 'Skip to footer' }}</a></li>
+  </ul>
+</nav>

@@ -1,5 +1,11 @@
 # Header navigation. The language switch is rendered separately
 # (see _includes/masthead.html) and is not listed here.
+# `title` per language; `hreflang` is the language of the linked page.
 main:
-  - title: "Documentation"
+  - title:
+      de: Dokumentation
+      en: Documentation
+      fr: Documentation
+      it: Documentazione
     url: https://swiyu-admin-ch.github.io/
+    hreflang: en

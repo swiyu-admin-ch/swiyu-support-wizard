@@ -1,6 +1,6 @@
 {%- comment -%}
   Copy of _includes/masthead.html from Minimal Mistakes 4.28.0 (see remote_theme
-  in _config.yml) with the language switch added. Keep in sync when updating the theme.
+  in _config.yml) with the language switch added and the labels translated. Keep in sync when updating the theme.
 {%- endcomment -%}
 {% assign locale = include.locale | default: site.locale %}
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
@@ -8,7 +8,7 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+      <nav id="site-nav" class="greedy-nav" aria-label="{{ site.data.i18n.primary_nav_label[page.lang] | default: 'Primary navigation' }}">
         {% unless logo_path == empty %}
           <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
         {% endunless %}
@@ -33,7 +33,7 @@
                   hreflang="{{ lang }}"
                   title="{{ site.data.i18n.language_name[lang] }}"
                   data-language-link
-                  {% if lang == page.lang %}aria-current="true"{% endif %}
+                  {% if lang == page.lang %}aria-current="page"{% endif %}
                 ><span aria-hidden="true">{{ lang | upcase }}</span><span class="visually-hidden">{{ site.data.i18n.language_name[lang] }}</span></a>
               {%- endfor -%}
             </li>
@@ -42,9 +42,10 @@
             <li class="masthead__menu-item">
               <a
                 href="{{ link.url | relative_url }}"
+                {% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}
                 {% if link.description %} title="{{ link.description }}"{% endif %}
                 {% if link.target %} target="{{ link.target }}"{% endif %}
-              >{{ link.title }}</a>
+              >{{ link.title[page.lang] | default: link.title }}</a>
             </li>
           {%- endfor -%}
         </ul>

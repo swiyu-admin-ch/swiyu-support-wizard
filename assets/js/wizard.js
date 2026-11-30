@@ -7,6 +7,9 @@
  * The steps form a tree (see _data/wizard.yml): every step except the first
  * one has exactly one parent. "Back" and the category subline follow that tree, so
  * they also work when a step was opened through a direct link.
+ *
+ * "Next" is never disabled (a disabled button cannot be focused and does not
+ * explain itself); without a selection it shows an error message instead.
  */
 (() => {
   const wizard = document.querySelector("[data-wizard]");
@@ -20,6 +23,7 @@
   const btnNext = wizard.querySelector("[data-wizard-next]");
   const parentOf = buildParentMap();
   const languageLinks = findLanguageLinks();
+  const baseTitle = document.title;
 
   let currentStep = null;
 
@@ -63,18 +67,19 @@
     render();
   }
 
-  /**
-   * Fills the subline "Kategorie: A > B > …" of a step with the short labels
-   * (`breadcrumb` in _data/wizard.yml) of all selected entries leading to it.
-   */
+  /** Short labels (`breadcrumb` in _data/wizard.yml) of all selected entries leading to a step. */
+  function categoryLabels(step) {
+    return pathTo(step)
+      .slice(1)
+      .map((item) => item.dataset.breadcrumb);
+  }
+
+  /** Fills the subline "Kategorie: A > B > …" of a step. */
   function renderCategory(step) {
     const target = step.querySelector("[data-wizard-category] span");
     if (!target) return;
 
-    const labels = pathTo(step)
-      .slice(1)
-      .map((item) => item.dataset.breadcrumb);
-
+    const labels = categoryLabels(step);
     target.replaceChildren();
     labels.forEach((label, index) => {
       if (index > 0) {
@@ -91,6 +96,17 @@
     });
   }
 
+  /** Shows or hides the "please select an option" message of a question step. */
+  function showError(step, visible) {
+    const error = step.querySelector("[data-wizard-error]");
+    if (!error) return;
+    error.hidden = !visible;
+    // Read together with the group name when the focus enters the options.
+    const fieldset = step.querySelector("fieldset");
+    if (visible) fieldset.setAttribute("aria-describedby", error.id);
+    else fieldset.removeAttribute("aria-describedby");
+  }
+
   function render() {
     const step = stepFromHash();
     const isInitialRender = currentStep === null;
@@ -100,10 +116,13 @@
     for (const s of steps) s.hidden = s !== step;
 
     btnNext.hidden = step.hasAttribute("data-result");
-    btnNext.disabled = !step.querySelector("input:checked");
     btnBack.hidden = step === firstStep;
 
     renderCategory(step);
+
+    // Every step gets its own page title (browser history, screen readers).
+    document.title =
+      step === firstStep ? baseTitle : `${categoryLabels(step).join(" > ")} – ${baseTitle}`;
 
     // Keep the current step when switching the language.
     for (const link of languageLinks) link.hash = step === firstStep ? "" : step.id;
@@ -116,12 +135,17 @@
   }
 
   wizard.addEventListener("change", (event) => {
-    if (event.target.matches('input[type="radio"]')) btnNext.disabled = false;
+    if (event.target.matches('input[type="radio"]')) showError(currentStep, false);
   });
 
   btnNext.addEventListener("click", () => {
     const checked = currentStep.querySelector("input:checked");
-    const next = checked && stepsById.get(checked.value);
+    if (!checked) {
+      showError(currentStep, true);
+      currentStep.querySelector('input[type="radio"]')?.focus();
+      return;
+    }
+    const next = stepsById.get(checked.value);
     if (next) goTo(next);
   });
 

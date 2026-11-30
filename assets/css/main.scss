@@ -56,6 +56,12 @@ search: false
       background-color: mix(#fff, $primary-color, 90%);
     }
 
+    /* The theme removes the focus outline of inputs (`input:focus { outline: 0 }`). */
+    &:has(input:focus-visible) {
+      outline: 3px solid $focus-color;
+      outline-offset: 2px;
+    }
+
     input {
       margin: 0;
       width: auto;
@@ -66,6 +72,13 @@ search: false
     display: flex;
     gap: 0.75em;
     margin-top: 1.5em;
+  }
+
+  /* "Please select an option", see wizard.js. Darkened for WCAG contrast. */
+  .wizard__error {
+    margin: 0 0 0.75em;
+    color: mix(#000, $danger-color, 30%);
+    font-weight: bold;
   }
 
   /* Subline "Kategorie: A > B > …" below the step heading. */
@@ -90,12 +103,13 @@ search: false
       margin: 0 0 0.75em;
     }
 
-    /* The theme's link colour inside notices is too light (WCAG contrast). */
+    /* The theme's link colour is too light on the grey notice background
+       (WCAG contrast 4.5:1); this one has 6.5:1, also for visited links. */
     a {
-      color: $link-color;
+      color: $link-color-hover;
 
       &:hover {
-        color: $link-color-hover;
+        color: mix(#000, $link-color, 40%);
       }
     }
   }
@@ -126,7 +140,7 @@ search: false
     margin: 0 0.4rem;
   }
 
-  a[aria-current="true"] {
+  a[aria-current="page"] {
     font-weight: bold;
   }
 }

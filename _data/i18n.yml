@@ -48,6 +48,12 @@ support_form_url:
 
 # --- Not defined in Confluence; written by the development team. -----------
 
+# Shown when "Next" is pressed without selecting an option.
+select_option_error:
+  de: Bitte wählen Sie eine Option aus.
+  en: Please select an option.
+  fr: Veuillez sélectionner une option.
+  it: Selezioni un'opzione.
 noscript:
   de: "Für diesen Assistenten wird JavaScript benötigt. Sie können das Supportformular auch direkt öffnen:"
   en: "This assistant requires JavaScript. You can also open the support form directly:"
@@ -59,6 +65,12 @@ language_label:
   en: Choose language
   fr: Choisir la langue
   it: Scegliere la lingua
+# Accessible name of the masthead navigation.
+primary_nav_label:
+  de: Hauptnavigation
+  en: Primary navigation
+  fr: Navigation principale
+  it: Navigazione principale
 # Name of each language, written in that language.
 language_name:
   de: Deutsch
