@@ -360,9 +360,7 @@
             en: Create GitHub Issue
             fr: Créer un ticket GitHub
             it: Creare un ticket su GitHub
-          # TODO: verify — the source table links to an external project
-          # (e-Contract/commons-eid), not to a swiyu repository.
-          url: https://github.com/e-Contract/commons-eid/issues
+          url: https://github.com/swiyu-admin-ch/community/issues
 
 - id: "1.2.4"
   label:
