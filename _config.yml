@@ -18,7 +18,7 @@ repository: "swiyu-admin-ch/swiyu-support-wizard"
 logo: "/assets/images/swiyu_logo_88_88.jpg"
 masthead_title: swiyu
 copyright: "Swiss Confederation"
-copyright_url: https://www.eid.admin.ch/en/rechtliches-e
+copyright_url: https://swiyu.admin.ch/en/legal-documents
 search: false
 atom_feed:
   hide: true
