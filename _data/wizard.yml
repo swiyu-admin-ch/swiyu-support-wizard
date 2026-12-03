@@ -25,8 +25,8 @@
 #     support_form  Shows the button to the actor support form (optional):
 #                     variant     Form version: A (simple) or B (detailed).
 #                     forward_to  Team the request is forwarded to.
-#                   All buttons lead to the same form, see `support_form_url`
-#                   in _data/i18n.yml.
+#                     urls        Form URL per language (optional; defaults to
+#                                 `support_form_url` in _data/i18n.yml).
 #
 # All texts are maintained per language (de, en, fr, it).
 
@@ -160,6 +160,11 @@
     support_form:
       variant: A
       forward_to: Fachbereich BJ
+      urls:
+        de: https://ticket.swiyu.admin.ch/actor?category=other&topic=Andere%20Anfragen%20oder%20Feedback
+        en: https://ticket.swiyu.admin.ch/actor?category=other&topic=Other%20Requests%20or%20Feedback
+        fr: https://ticket.swiyu.admin.ch/actor?category=other&topic=Autres%20demandes%20ou%20feedback
+        it: https://ticket.swiyu.admin.ch/actor?category=other&topic=Altre%20richieste%20o%20feedback
 
 # ---------------------------------------------------------------------------
 # 1.2 — Problem with onboarding & integration
@@ -275,6 +280,11 @@
     support_form:
       variant: A
       forward_to: swiyu L2
+      urls:
+        de: https://ticket.swiyu.admin.ch/actor?category=service_portal&topic=Problem%20mit%20swiyu%20Service-Portal
+        en: https://ticket.swiyu.admin.ch/actor?category=service_portal&topic=Problem%20with%20swiyu%20Service%20Portal
+        fr: https://ticket.swiyu.admin.ch/actor?category=service_portal&topic=Probl%C3%A8me%20avec%20le%20swiyu%20Service%20Portal
+        it: https://ticket.swiyu.admin.ch/actor?category=service_portal&topic=Problema%20con%20swiyu%20Service%20Portal
 
 - id: "1.2.3"
   label:
@@ -395,6 +405,11 @@
     support_form:
       variant: A
       forward_to: Fachbereich BJ
+      urls:
+        de: https://ticket.swiyu.admin.ch/actor?category=trustregistry_entry&topic=Fragen%20zum%20Eintrag%20ins%20Vertrauensregister
+        en: https://ticket.swiyu.admin.ch/actor?category=trustregistry_entry&topic=Questions%20about%20the%20Trust%20Registry%20Entry
+        fr: https://ticket.swiyu.admin.ch/actor?category=trustregistry_entry&topic=Questions%20relatives%20%C3%A0%20l'inscription%20au%20registre%20de%20confiance
+        it: https://ticket.swiyu.admin.ch/actor?category=trustregistry_entry&topic=Domande%20sull'iscrizione%20al%20registro%20di%20fiducia
 
 # ---------------------------------------------------------------------------
 # 1.3 — Service disruption
@@ -515,6 +530,11 @@
       # Leads to the urgency assessment (automatic routing still to be implemented).
       variant: B
       forward_to: urgency assessment
+      urls:
+        de: https://ticket.swiyu.admin.ch/actor?category=service_disruption&topic=St%C3%B6rung%20im%20laufenden%20Betrieb
+        en: https://ticket.swiyu.admin.ch/actor?category=service_disruption&topic=Disruption%20in%20ongoing%20operations
+        fr: https://ticket.swiyu.admin.ch/actor?category=service_disruption&topic=Perturbation%20en%20cours%20d'exploitation
+        it: https://ticket.swiyu.admin.ch/actor?category=service_disruption&topic=Interruzione%20durante%20il%20funzionamento
 
 - id: "1.3.1.1.2"
   label:
