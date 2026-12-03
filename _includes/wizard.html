@@ -51,9 +51,10 @@
     {{ node.result.after[lang] | markdownify }}
     {%- endif %}
     {%- if node.result.support_form %}
+    {%- assign support_form_url = node.result.support_form.urls[lang] | default: t.support_form_url %}
     <p>
       <a
-        href="{{ t.support_form_url | escape }}&amp;lang={{ lang }}"
+        href="{{ support_form_url | escape }}&amp;lang={{ lang }}"
         class="btn btn--primary btn--large"
         data-form-variant="{{ node.result.support_form.variant }}"
         data-forward-to="{{ node.result.support_form.forward_to }}"
