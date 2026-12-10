@@ -55,16 +55,17 @@ the language names) were written by the development team and are marked as such.
 
 ### Support form
 
-All "Continue to support form" buttons lead to the actor support form:
+Support-form buttons lead to the actor support form. Most use the default URL:
 
 ```
 https://ticket.swiyu.admin.ch/actor?topic=wizard&category=other&lang=de
 ```
 
-The URL is set once as `support_form_url` in `_data/i18n.yml`; `&lang=` with the language of
-the page is added automatically. The form requires both `topic` and `category`, otherwise it
-shows "Bitte zuerst Thema auswählen". `variant` and `forward_to` in `_data/wizard.yml`
-document the specification but are not passed to the form.
+The default is set as `support_form_url` in `_data/i18n.yml`. A result can override this with
+language-specific `urls` in its `support_form` entry in `_data/wizard.yml`; `&lang=` with the
+language of the page is added automatically. The form requires both `topic` and `category`,
+otherwise it shows "Bitte zuerst Thema auswählen". `variant` and `forward_to` in
+`_data/wizard.yml` document the specification but are not passed to the form.
 
 ### Adding a language
 
